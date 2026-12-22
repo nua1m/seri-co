@@ -59,7 +59,14 @@ export function eventPlan(events) {
         delete plan.location
       if (/\b(?:forget|ignore|abaikan|belum pasti)\b.*(?:guest count|headcount|tetamu)/i.test(part))
         delete plan.guests
-      const counts = [...part.matchAll(headcount)]
+      const counts = [...part.matchAll(headcount)].filter((m) => {
+        const after = part.slice(m.index + m[0].length)
+        const before = part.slice(0, m.index)
+        return (
+          !/^\s+(?:staff|staf|kakitangan|pekerja|working|on duty|in your team)\b/i.test(after) &&
+          !/\b(?:staf|staff|team|pasukan)\s*$/i.test(before)
+        )
+      })
       const match = counts.at(-1)
       if (match) {
         const count = Number((match[1] ?? match[2]).replaceAll(',', ''))

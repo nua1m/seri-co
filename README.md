@@ -1,6 +1,6 @@
 # Seri & Co.
 
-A fictional wedding and events studio in Kuala Lumpur. This English-language site is a standalone interview demo. All names, stories and business policies are examples. Use sample details only.
+A fictional wedding and events studio in Kuala Lumpur. This English-language site is a standalone interview demo. All names, stories and business policies are examples. Use sample details only. The six-person core team is fictional. The demo has no live shift roster or event staffing calendar.
 
 [Open the live demo](https://seri.nuaim.my/) · [Engineering walkthrough](WALKTHROUGH.md) · [CI results](https://github.com/nua1m/seri-co/actions)
 
@@ -94,7 +94,7 @@ The optional `node tools/test-planner.mjs` script exercises multi-turn conversat
 | server/index.mjs | Node HTTP server, built files and POST /api/enquiries |
 | server/enquiries.mjs | Input validation and parameterised SQLite statements |
 | src/chat.ts | Customer chat, transcript and retries |
-| src/faq.json | Seven bilingual answers shared by the website and bot |
+| src/faq.json | Eight bilingual answers shared by the website and bot |
 | server/chat/channel.mjs | Ownership, duplicate handling and transaction log |
 | server/chat/route.mjs | Sales rules, confidence checks and fallback |
 | server/chat/language.mjs | Provider selection and Ollama backup |

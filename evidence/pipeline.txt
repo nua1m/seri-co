@@ -14,7 +14,7 @@ transforming...
 ✓ 16 modules transformed.
 rendering chunks...
 computing gzip size...
-dist/sales.html                                                  8.46 kB │ gzip: 2.58 kB
+dist/sales.html                                                  8.68 kB │ gzip: 2.60 kB
 dist/index.html                                                 18.55 kB │ gzip: 4.98 kB
 dist/assets/cormorant-garamond-latin-400-normal-B-1hWBU7.woff2  22.87 kB
 dist/assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2  23.31 kB
@@ -27,67 +27,72 @@ dist/assets/sales-BpI-W-xl.css                                  12.35 kB │ gzi
 dist/assets/index-Cuve1fGx.css                                  35.32 kB │ gzip: 9.76 kB
 dist/assets/dom-BxhACryw.js                                      2.06 kB │ gzip: 1.01 kB
 dist/assets/sales-BkssoZxU.js                                    9.38 kB │ gzip: 3.90 kB
-dist/assets/index-DGGRzbUr.js                                   21.94 kB │ gzip: 8.90 kB
+dist/assets/index-Cwi-M-pJ.js                                   22.28 kB │ gzip: 9.02 kB
 
-✓ built in 577ms
+✓ built in 470ms
 
 > seri-co-events@1.0.0 test
 > node --test tests/*.test.mjs
 
-✔ selects a compatible listed model when the old one is missing (65.1745ms)
-✔ a scoped key can skip listing and recover from a model 404 (22.8756ms)
-✔ quota error stops immediately and provider text is discarded (10.8008ms)
-✔ each published question retrieves exactly the published English answer (12.5222ms)
-✔ uncertain answers, timeouts and invalid model output go to sales (5.2386ms)
-✔ replay, conflict, ownership, context and later messages survive a restart (118.2914ms)
-✔ synthetic service failure and invalid requests (2.5073ms)
-✔ expired transcripts leave only bounded duplicate markers, even after restart (102.6537ms)
-✔ GPT selects the hours source and the server sends the approved hours (66.5784ms)
-✔ short replies and corrections use only recent customer-visible messages and preferences (14.1994ms)
-✔ budget, exploratory dates and general planning requests can stay with Seri (74.8804ms)
-✔ mandatory transfers beat a model that wants to answer (1.7818ms)
-✔ model can ask one clarification and flag an indirect request for a planner (8.9284ms)
-✔ unsafe claims, unknown sources, repeated answers and failed API calls fail closed (24.2154ms)
-✔ live path deduplicates races and stops calling GPT once sales takes over (10.1251ms)
-✔ a planner taking over during inference wins even if the model completes successfully (32.545ms)
-✔ staff operations require a real conversation, ownership, valid content and consistent replay IDs (9.833ms)
-✔ trims text and accepts an undecided date (8.6124ms)
-✔ rejects invalid dates and accepts a leap day (1.5479ms)
-✔ rejects extra fields, invalid identifiers, event types, counts and missing contact details (0.5415ms)
-✔ a retry returns success and a conflicting reuse leaves the original untouched (2.1588ms)
-✔ a returning couple gets ideas even if a model keeps suggesting the introductory intent (17.6501ms)
-✔ exploring a wedding is different from requesting a date (1.6662ms)
-✔ language model only selects a topic, not the delivered wording (4.7652ms)
-✔ local model cannot smuggle generated copy through a classification (38.4404ms)
-✔ customer budget follows corrections across the history window and never uses a bot estimate (36.2731ms)
-✔ recall and sales notes include the verified amount without authorising a studio quote (70.3671ms)
-✔ process and hypothetical questions reach GPT while direct requests still transfer (7.277ms)
-✔ punctuation is cleaned on delivery in either language (3.7635ms)
-✔ budget-only recall works without generated amounts and a new customer never inherits a budget (7.2675ms)
-✔ a Malay recap keeps the corrected headcount and states the budget only once (3.5114ms)
-✔ the launcher checks the live Seri page without sending conversation data (43.8657ms)
-✔ a stale or missing startup record and unrelated services leave the backup available (1.2097ms)
-✔ a theme after "not sure" cannot trigger the stock venue comparison (15.0492ms)
-✔ a tailored pricing follow-up uses the preceding FAQ and stays in the handoff notes (14.8732ms)
-✔ exploration and other FAQ questions after pricing do not force a quote (0.6099ms)
-✔ a direct bilingual quote request or a price for a brief goes straight to sales (27.5721ms)
-✔ public demo enforces the proxy header, per-address window and daily cap (8.4309ms)
-✔ all seven exact questions work through the OpenAI routing path (70.5451ms)
-✔ policy, process, negation and mixed booking requests stay distinct (1.6665ms)
-✔ invented business claims cannot reach a lead with or without a valid citation (15.9219ms)
-✔ handoff note uses current customer facts even when the correction is in the transfer request (16.3176ms)
-✔ Malay corrections, hypothetical plans and unavailable model preserve a useful brief (2.2411ms)
-✔ a planner keeps current facts after manual takeover, corrections and retries (3.3544ms)
-✔ follow-up about Sunday uses the approved closed sentence only (4.7835ms)
-✔ an urgent tentative date is planning context and checking that date is a booking (6.8051ms)
-ℹ tests 46
+✔ selects a compatible listed model when the old one is missing (93.8259ms)
+✔ a scoped key can skip listing and recover from a model 404 (34.8593ms)
+✔ quota error stops immediately and provider text is discarded (22.5863ms)
+✔ each published question retrieves exactly the published English answer (18.3048ms)
+✔ uncertain answers, timeouts and invalid model output go to sales (5.4279ms)
+✔ replay, conflict, ownership, context and later messages survive a restart (165.2673ms)
+✔ synthetic service failure and invalid requests (3.6057ms)
+✔ expired transcripts leave only bounded duplicate markers, even after restart (142.1757ms)
+✔ GPT selects the hours source and the server sends the approved hours (91.1051ms)
+✔ short replies and corrections use only recent customer-visible messages and preferences (31.0262ms)
+✔ budget, exploratory dates and general planning requests can stay with Seri (119.7617ms)
+✔ mandatory transfers beat a model that wants to answer (2.2834ms)
+✔ model can ask one clarification and flag an indirect request for a planner (13.2746ms)
+✔ unsafe claims, unknown sources, repeated answers and failed API calls fail closed (41.7669ms)
+✔ live path deduplicates races and stops calling GPT once sales takes over (11.3165ms)
+✔ a planner taking over during inference wins even if the model completes successfully (22.7481ms)
+✔ staff operations require a real conversation, ownership, valid content and consistent replay IDs (8.4869ms)
+✔ trims text and accepts an undecided date (4.6101ms)
+✔ rejects invalid dates and accepts a leap day (1.4363ms)
+✔ rejects extra fields, invalid identifiers, event types, counts and missing contact details (1.1378ms)
+✔ a retry returns success and a conflicting reuse leaves the original untouched (3.7498ms)
+✔ a returning couple gets ideas even if a model keeps suggesting the introductory intent (21.2487ms)
+✔ exploring a wedding is different from requesting a date (1.7997ms)
+✔ language model only selects a topic, not the delivered wording (8.8517ms)
+✔ local model cannot smuggle generated copy through a classification (72.0733ms)
+✔ customer budget follows corrections across the history window and never uses a bot estimate (37.7309ms)
+✔ recall and sales notes include the verified amount without authorising a studio quote (123.0982ms)
+✔ process and hypothetical questions reach GPT while direct requests still transfer (14.1244ms)
+✔ punctuation is cleaned on delivery in either language (8.1465ms)
+✔ budget-only recall works without generated amounts and a new customer never inherits a budget (12.6829ms)
+✔ a Malay recap keeps the corrected headcount and states the budget only once (4.7155ms)
+✔ the launcher checks the live Seri page without sending conversation data (58.6775ms)
+✔ a stale or missing startup record and unrelated services leave the backup available (1.4007ms)
+✔ a theme after "not sure" cannot trigger the stock venue comparison (23.4509ms)
+✔ a tailored pricing follow-up uses the preceding FAQ and stays in the handoff notes (21.6924ms)
+✔ exploration and other FAQ questions after pricing do not force a quote (1.7846ms)
+✔ a direct bilingual quote request or a price for a brief goes straight to sales (38.6934ms)
+✔ public demo enforces the proxy header, per-address window and daily cap (16.6409ms)
+✔ all approved exact questions work through the OpenAI routing path (125.8275ms)
+✔ policy, process, negation and mixed booking requests stay distinct (3.5255ms)
+✔ invented business claims cannot reach a lead with or without a valid citation (33.4776ms)
+✔ handoff note uses current customer facts even when the correction is in the transfer request (31.6061ms)
+✔ Malay corrections, hypothetical plans and unavailable model preserve a useful brief (4.1426ms)
+✔ a planner keeps current facts after manual takeover, corrections and retries (8.4518ms)
+✔ follow-up about Sunday uses the approved closed sentence only (5.7788ms)
+✔ an urgent tentative date is planning context and checking that date is a booking (9.7544ms)
+✔ openai distinguishes team size from shifts, assignments and requests for help (22.5394ms)
+✔ offline distinguishes team size from shifts, assignments and requests for help (3.5743ms)
+✔ ollama distinguishes team size from shifts, assignments and requests for help (2.0197ms)
+✔ unrelated counts and multi-topic questions cannot trigger a headcount shortcut (0.5566ms)
+✔ staffing numbers in a question do not replace a guest count (0.8211ms)
+ℹ tests 51
 ℹ suites 0
-ℹ pass 46
+ℹ pass 51
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 538.5241
+ℹ duration_ms 744.6448
 
 > seri-co-events@1.0.0 evaluate
 > node tools/evaluate.mjs
@@ -118,20 +123,20 @@ Incorrect automatic replies 0
 
 Running 11 tests using 1 worker
 
-  ok  1 tests\chat.spec.mjs:2:1 › lost response after a committed handoff is recovered when the chat reopens (1.2s)
-  ok  2 tests\chat.spec.mjs:23:1 › customer chat, ownership after refresh and new conversation (891ms)
-  ok  3 tests\chat.spec.mjs:45:1 › mobile Malay chat and safe transcript text (675ms)
-  ok  4 tests\chat.spec.mjs:58:1 › duplicate HTTP requests racing create one recorded outcome (35ms)
-  ok  5 tests\sales.spec.mjs:15:1 › private studio, automatic transfer and live two-way planner messages survive a lost response (7.2s)
-  ok  6 tests\sales.spec.mjs:101:1 › phone inbox can take over an AI conversation before automatic transfer (5.6s)
-  ok  7 tests\site.spec.mjs:3:1 › custom choices, keyboard controls and jumping between years (1.2s)
-  ok  8 tests\site.spec.mjs:35:1 › carousel wraps around with buttons and arrow keys (616ms)
-  ok  9 tests\site.spec.mjs:66:1 › filter, plan a similar event, preview, edit, save and reset (998ms)
-  ok 10 tests\site.spec.mjs:88:1 › mobile menu, client validation and network retry (962ms)
-  ok 11 tests\site.spec.mjs:121:1 › server protects local data, validates inputs and deduplicates requests (45ms)
+  ok  1 tests\chat.spec.mjs:2:1 › lost response after a committed handoff is recovered when the chat reopens (1.0s)
+  ok  2 tests\chat.spec.mjs:23:1 › customer chat, ownership after refresh and new conversation (770ms)
+  ok  3 tests\chat.spec.mjs:45:1 › mobile Malay chat and safe transcript text (686ms)
+  ok  4 tests\chat.spec.mjs:58:1 › duplicate HTTP requests racing create one recorded outcome (53ms)
+  ok  5 tests\sales.spec.mjs:15:1 › private studio, automatic transfer and live two-way planner messages survive a lost response (5.9s)
+  ok  6 tests\sales.spec.mjs:101:1 › phone inbox can take over an AI conversation before automatic transfer (4.1s)
+  ok  7 tests\site.spec.mjs:3:1 › custom choices, keyboard controls and jumping between years (1.3s)
+  ok  8 tests\site.spec.mjs:35:1 › carousel wraps around with buttons and arrow keys (682ms)
+  ok  9 tests\site.spec.mjs:66:1 › filter, plan a similar event, preview, edit, save and reset (1.2s)
+  ok 10 tests\site.spec.mjs:88:1 › mobile menu, client validation and network retry (1.0s)
+  ok 11 tests\site.spec.mjs:121:1 › server protects local data, validates inputs and deduplicates requests (47ms)
 
-  11 passed (21.4s)
-Deploying to isolated test environment local-1797922939583
+  11 passed (18.7s)
+Deploying to isolated test environment local-1797923425343
 PASS  Packaged OpenAI route with simulated provider: corrected false hours, answered policy, transferred on outage and stayed paused
 PASS  Web page and compiled browser app served from packaged release
 PASS  Sales studio served and anonymous inbox access denied
@@ -140,4 +145,4 @@ PASS  Handoff — Discussed Studio hours. Lead wrote “Great, can you book me f
 PASS  Replayed both event IDs — still 2 messages, 2 outgoing including acknowledgement, 1 handoff
 PASS  Sales owns the chat — third message recorded without a bot reply
 PASS  Simulated AI failure — AI unavailable
-PASS  Active test release local-1797922939583 — smoke server stopped. Run npm run preview:test to reopen it.
+PASS  Active test release local-1797923425343 — smoke server stopped. Run npm run preview:test to reopen it.

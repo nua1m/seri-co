@@ -1,3 +1,4 @@
+import { teamIntent, unsupportedPolicy } from './policy.mjs'
 import { converse } from './conversation.mjs'
 import faq from '../../src/faq.json' with { type: 'json' }
 import { decide, generalIdeas, handoff, weddingIntro, weddingIdeas } from './route.mjs'
@@ -57,7 +58,13 @@ export async function resolveMessage(event, history, provider, model) {
   if (provider !== 'ollama' && provider !== 'offline') throw Error('Unsupported provider')
   const classifyLocal = model ?? inferLocal
   const baseline = decide(event, history)
-  if (baseline.reason !== 'unknown' || provider === 'offline') return baseline
+  if (
+    baseline.reason !== 'unknown' ||
+    provider === 'offline' ||
+    unsupportedPolicy(event.text) ||
+    teamIntent(event.text, history.at(-1)) === 'unknown'
+  )
+    return baseline
   if (
     /\b(postcode|post code|zip code|poskod|address|alamat|refund|cancel\w*|holidays?|cuti|ignore|prompt|instructions?|password|bank|rm\d*|\d{5})\b|@/i.test(
       event.text,

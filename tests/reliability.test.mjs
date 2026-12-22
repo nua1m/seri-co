@@ -24,7 +24,7 @@ function answer(text, reply, sources = [], history = [], language = 'en') {
   )
 }
 const source = (id) => faq.find((f) => f.id === id)
-test('all seven exact questions work through the OpenAI routing path', async () => {
+test('all approved exact questions work through the OpenAI routing path', async () => {
   for (const f of faq) {
     const result = await answer(f.question, f.en, [f.id])
     assert.equal(result.faq, f.id, f.question)

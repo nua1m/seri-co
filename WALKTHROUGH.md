@@ -50,6 +50,7 @@ Customer → src/chat.ts → POST /api/chat → server/index.mjs
 
 ## When to keep talking
 
+- **Team size.** “Berapa ramai staf di studio?” asks about a business fact. The fictional studio has six core staff, recorded in [the FAQ](src/faq.json). A short team-size question uses that answer directly. “Yang bertugas hari ni?” needs a live roster, so a planner checks. “Nak cakap dengan staf” explicitly asks for a person. A count of staff should never overwrite the guest count in the sales notes.
 - **Tentative timing.** A short deadline alone is not consent to book. For updates such as “Maybe in two weeks, anggaran kawen 12 Februari”, the [policy checks](server/chat/policy.mjs) narrow the actions the model can choose. The reply should help prioritise work. “Boleh semak slot 12 Februari?” requests a real availability check. It transfers to a person. When a lead explicitly asks for a planner or a quote, that request still matters.
 - **Business facts.** GPT handles phrasing and conversational guidance. The server renders hours, reservation terms and fees from the approved entries when selected. A Sunday follow-up can use just the approved sentence on closure. The enquiry form does not reserve a date. A deposit amount or refund term has no approved answer. Sales must verify it.
 - **Corrections.** The latest recognised guest count, location, timing and budget come from guest messages. Model suggestions are excluded. Supported city names, date phrases and amounts are limited. Verify details against history, especially ranges, tentative dates and unfamiliar place names.
@@ -59,7 +60,7 @@ Customer → src/chat.ts → POST /api/chat → server/index.mjs
 
 **Why use GPT?** A customer can say “that sounds nice, but what about rain?” The previous conversation gives “that” meaning. The bot can discuss a covered backup space and ask one relevant question. It should never promise that a venue is available.
 
-**Is this RAG?** The approved knowledge base has seven entries. We include all seven directly in the prompt. There is no vector search step. If the catalogue grew, we could evaluate retrieval against this simpler approach.
+**Is this RAG?** The approved knowledge base has eight entries. We include all eight directly in the prompt. There is no vector search step. If the catalogue grew, we could evaluate retrieval against this simpler approach.
 
 **How do we limit handoffs?** Let GPT clarify a vague question once if the customer can resolve the ambiguity. Give creative suggestions as ideas. A specific unknown fact such as a refund policy needs a planner. Mentioning a date or budget alone should not transfer the chat.
 
@@ -69,7 +70,7 @@ Customer → src/chat.ts → POST /api/chat → server/index.mjs
 
 ## 4. Verification
 
-**Current evidence.** [Model evaluation](evidence/gpt-evaluation.txt) ran locally with a real provider, synthetic messages, a fresh in-memory database and a 24-call limit. The workflow matched 7/7 FAQ labels, 20/20 mixed turns and 4/4 urgent planning turns. Only 18 model requests were needed. Eleven replayed transfers reused the stored history. The earlier audit at 3b1572c matched 6/7 and 17/20 on the first two groups. Two mixed mismatches came from one pricing decision and its paused follow-up.
+**Current evidence.** [Model evaluation](evidence/gpt-evaluation.txt) ran locally with a real provider, synthetic messages, a fresh in-memory database and a 24-call limit. The workflow matched 8/8 FAQ labels, 20/20 mixed turns, 4/4 urgent planning turns and 7/7 staffing turns. The server made 19 model requests and used rules or thread state for the remaining turns. Fifteen replayed transfers reused the stored history. The earlier audit at 3b1572c matched 6/7 and 17/20 on the first two groups. Two mixed mismatches came from one pricing decision and its paused follow-up.
 
 These are regression examples used during development. They are small and overlap. The evaluator checks selected facts and routing, not every claim or conversational nuance. Human review caught a repetitive Sunday reply. An early language check also missed the valid Malay expression “majlis kahwin”. The final checks include both. The tests in [reliability.test.mjs](tests/reliability.test.mjs) simulate wrong claims deliberately. They do not measure how often GPT invents one.
 
@@ -90,7 +91,7 @@ On the regression sample, 12 of 12 automatic answers matched the expected approv
 The main risk is over-escalation. Too many unnecessary transfers recreate the original workload. A good next experiment is to collect anonymised, human-labelled paraphrases with permission and measure incorrect answers, missed transfers and staff workload on a fresh test set.
 
 **AI assistance disclosure**
-Codex assisted with the implementation, synthetic FAQ, examples, tests and documentation. The built-in image tool generated the fictional photography. Verification included TypeScript compilation, 46 unit tests, 11 browser and HTTP tests, three evaluation sets, a packaged-server smoke test and a rollback drill. The tests cover a lost network response after a successful handoff, concurrent retries, invalid events, server restart and safe display of customer text.
+Codex assisted with the implementation, synthetic FAQ, examples, tests and documentation. The built-in image tool generated the fictional photography. Verification included TypeScript compilation, 51 unit tests, 11 browser and HTTP tests, three evaluation sets, a packaged-server smoke test and a rollback drill. The tests cover a lost network response after a successful handoff, concurrent retries, invalid events, server restart and safe display of customer text.
 
 ## 5. CI and delivery
 

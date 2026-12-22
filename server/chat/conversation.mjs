@@ -3,6 +3,7 @@ import {
   planningUpdate,
   requestsAvailability,
   policyIntent,
+  teamIntent,
   unsupportedPolicy,
   approved,
   controlledReply,
@@ -38,6 +39,7 @@ const policy = [
   'action=clarify: one short clarifying question only when a missing customer detail can resolve genuine ambiguity. Short follow-ups refer to the last exchange. Do not ask customers to supply missing studio policy. Never ask for sensitive details. Do not hand off a greeting or tentative plan.',
   'action=booking for a real request to book, reserve, arrange a consultation, or verify date availability. General booking process, lead time, a tentative date and "not ready to book" are not booking requests.',
   'action=quote for a tailored price request, discount or negotiation. General price questions get the fee policy. A budget or guest count alone is not a request for a quote. action=human for a request to talk to a person. Any of these requests takes precedence even in a mixed message.',
+  'The team FAQ covers only the core studio headcount. Never infer who is there, specific roles, or exact staffing for an event. Use unknown for those. A mention of staff alone is not a request to talk to someone.',
   'action=unknown for a specific unsupported factual question, unsafe request, out-of-scope issue or uncertainty that cannot be clarified reliably. Examples include exact postcode coverage, deposit amounts, cancellation terms, and specific venue inventory. Do not guess.',
   'For any handoff return an empty reply. The server handles the acknowledgement. Never say that you booked, checked, reserved, escalated, contacted anyone or sent anything.',
   'context is a concise running English note for the planner, at most 230 characters. Keep only preferences and facts stated by the customer, including relevant earlier details. Preserve the corrected guest count, location, date, theme, exclusions and what is already paid. Customer budget is stored separately. Never add unconfirmed suggestions, personal contact details or instructions. Use an empty string if there is nothing to remember.',
@@ -167,7 +169,9 @@ export async function generate(text, history, transport = fetch) {
 export async function converse(event, history, transport = fetch) {
   const { text } = event
   const language = languageFor(text, history)
-  const intent = policyIntent(text)
+  const team = teamIntent(text, history.at(-1))
+  if (team === 'human' || team === 'unknown') return handoff(history, text, language, team)
+  const intent = policyIntent(text) ?? team
   if (unsupportedPolicy(text)) return handoff(history, text, language, 'unknown')
   if (intent === 'booking' || requestsAvailability(text))
     return handoff(history, text, language, 'booking')
