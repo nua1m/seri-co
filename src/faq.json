@@ -47,5 +47,12 @@
     "question": "Does an enquiry reserve our date?",
     "en": "No. The studio first checks availability. A date is reserved only after both parties sign an agreement and the booking deposit is received.",
     "ms": "Pertanyaan sahaja tak bermakna tarikh dah ditempah. Kami semak kekosongan dulu. Tempahan hanya sah selepas kedua-dua pihak tandatangan perjanjian dan kami terima deposit."
+  },
+  {
+    "id": "team",
+    "title": "Studio team",
+    "question": "How many people work at the studio?",
+    "en": "Our core studio team has 6 people. How many join you on the day depends on your venue, guest count and schedule.",
+    "ms": "Kami ada 6 orang staf tetap di studio. Berapa orang yang turun pada hari majlis pula bergantung pada tempat, jumlah tetamu dan jadual."
   }
 ]

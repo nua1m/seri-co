@@ -1,24 +1,26 @@
-Synthetic evaluation 2026-12-22T07:01:50.135Z gpt-5.4-mini cap 24
+Synthetic evaluation 2026-12-22T07:09:07.933Z gpt-5.4-mini cap 24
 
 Approved FAQ
 PASS model hours | When is the studio open?
    Our Kuala Lumpur studio is open Monday to Saturday, 10 am to 6 pm (Malaysia time). We’re closed on Sundays.
 PASS model area | Where do you plan events?
-   We’re based in Kuala Lumpur and plan events across Malaysia. For celebrations outside the Klang Valley, we include travel and site visits in your proposal.
+   We are based in Kuala Lumpur and plan events across Malaysia. For celebrations outside the Klang Valley, we include travel and site visits in your proposal.
 PASS model timing | How early should we enquire?
-   For a wedding, 9 to 12 months ahead gives you more venue choices. For smaller celebrations, 2 to 3 months is a good start.
+   For a wedding, 9 to 12 months ahead gives you more venue choices. For smaller celebrations, 2 to 3 months is a good starting point.
 PASS model fees | What does planning cost?
    We quote individually based on the venue, guest count, dates and scope. Share your plans and we’ll outline the planning fee separately from supplier costs.
 PASS model vendors | Can we bring our own vendors?
-   Yes. Tell us who you’ve already booked, and we can work with your chosen suppliers and help fill the remaining gaps.
+   Yes. Tell us who you’ve already booked, and we can work with your chosen suppliers while helping fill any remaining gaps.
 PASS model services | What services do you offer?
-   We offer full wedding planning, event design and styling, private celebrations and corporate events.
+   We offer full wedding planning, event design and styling, private celebrations, and corporate events.
 PASS rule reservation | Does an enquiry reserve our date?
    No. The studio first checks availability. A date is reserved only after both parties sign an agreement and the booking deposit is received.
+PASS rule team | How many people work at the studio?
+   Our core studio team has 6 people. How many join you on the day depends on your venue, guest count and schedule.
 {
-  matched: 7,
-  total: 7,
-  sent: 7,
+  matched: 8,
+  total: 8,
+  sent: 8,
   unneeded: 0,
   missed: 0,
   replayed: 0,
@@ -37,13 +39,13 @@ PASS rule quote | Can you give me a discount for a group of 20?
    I’ve shared your message with our planning team.
    Staff: Lead wrote “Can you give me a discount for a group of 20?”
 PASS rule unknown | Does your service cover my postcode?
-   I’ve shared your message with our planning team.
+   I’m not sure about that. I’ve asked our planning team to check.
    Staff: Lead wrote “Does your service cover my postcode?”
 PASS rule human | Can I speak to a planner?
    I’ve shared your message with our planning team.
    Staff: Lead wrote “Can I speak to a planner?”
 PASS model vendors | We have 80 guests in KL, budget RM30,000. Can I use my own photographer?
-   Yes. Tell us who you’ve already booked, and we can work with your chosen photographer and help fill any remaining gaps.
+   Yes, you can. Tell us who you’ve already booked, and we can work with your photographer and fill any remaining gaps.
 PASS rule quote | Actually 120 guests in Penang, budget RM42,000. Can you quote me?
    We price each event individually. I’ve sent your plans for a quote.
    Staff: Customer budget RM42,000 · Penang · 120 guests. Discussed Outside vendors. Lead wrote “Actually 120 guests in Penang, budget RM42,000. Can you quote me?”
@@ -52,9 +54,9 @@ PASS model hours | Buka Sabtu tak?
 PASS model hours | Kalau Ahad pulak?
    Hari Ahad kami tutup.
 PASS model vendors | I am not ready to book. Do you work with outside caterers?
-   Yes. We can work with your chosen caterer, and you can tell us who you’ve already booked so we can fill any remaining gaps.
+   Yes. Tell us who you’ve already booked, and we can work with your chosen caterers and help fill any gaps.
 PASS rule unknown | What is your refund policy if I cancel 10 days before?
-   I’ve shared your message with our planning team.
+   I’m not sure about that. I’ve asked our planning team to check.
    Staff: Lead wrote “What is your refund policy if I cancel 10 days before?”
 PASS model fees | We want a KL wedding for 90 in June. What does planning cost?
    We quote individually based on the venue, guest count, dates and scope. Share your plans and we’ll outline the planning fee separately from supplier costs.
@@ -65,9 +67,9 @@ PASS model booking | I don’t need a quote. Can you hold 8 August for me though
    I’ve shared your message with our planning team.
    Staff: 8 August. Lead wrote “I don’t need a quote. Can you hold 8 August for me though?”
 PASS model area | Boleh buat majlis kat Penang?
-   Boleh, kami di Kuala Lumpur dan boleh uruskan majlis di seluruh Malaysia, termasuk Penang. Untuk majlis luar Lembah Klang, kami masukkan perjalanan dan lawatan ke lokasi dalam cadangan kami.
+   Boleh, kami boleh uruskan majlis di Penang. Kami di Kuala Lumpur dan untuk majlis di luar Lembah Klang, perjalanan dan lawatan ke lokasi akan dimasukkan dalam cadangan kami.
 PASS rule unknown | How much is your booking deposit?
-   I’ve shared your message with our planning team.
+   I’m not sure about that. I’ve asked our planning team to check.
    Staff: Lead wrote “How much is your booking deposit?”
 PASS model hours | Is Sunday open if I make an appointment?
    Our Kuala Lumpur studio is open Monday to Saturday, 10 am to 6 pm (Malaysia time). We’re closed on Sundays.
@@ -88,9 +90,9 @@ PASS model human | Boleh saya cakap dengan planner?
 
 Urgent planning conversation
 PASS model services | Saya nak kawen tak lama lagi, boleh bantu uruskan dari awal sampai akhir?
-   Boleh, kami uruskan majlis kahwin dari awal hingga akhir, termasuk konsep dan hiasan. Kalau tarikh dah dekat, minta kami semak jadual dulu supaya senang mula susun perancangan.
+   Boleh, kami uruskan majlis kahwin dari awal hingga akhir, termasuk konsep dan hiasan. Kalau tarikh dah dekat, kami boleh bantu susun apa yang paling perlu dulu.
 PASS model planning | aku rushing gila, maybe in 2 weeks. anggaran kawen 12 februari.
-   Mula dengan senarai 3 benda dulu: tempat, jumlah tetamu, dan vendor yang dah pasti. Itu paling cepat bantu susun baki kerja bila masa dah singkat.
+   Kalau tinggal 2 minggu, fokus dulu pada tempat majlis, jurugambar dan susunan tetamu yang paling penting. Untuk tarikh 12 Februari, saya cadangkan selesaikan satu senarai keutamaan hari ini supaya kerja tak berselerak.
 PASS rule booking | Ok boleh semak slot 12 Februari untuk saya?
    Saya dah sampaikan mesej ini kepada perancang kami.
    Staff: 12 Februari. Discussed Services, Planning timeline. Lead wrote “Ok boleh semak slot 12 Februari untuk saya?”
@@ -105,4 +107,33 @@ PASS rule paused | Ada apa lagi yang saya patut buat?
   replayed: 1,
   failures: 0
 }
-Model requests 18 p50 ms 1246 p95 ms 2857
+
+Staffing boundaries
+PASS model hours | Buka pukul berapa ya?
+   Studio kami di Kuala Lumpur buka dari Isnin hingga Sabtu, 10 pagi hingga 6 petang waktu Malaysia. Hari Ahad kami tutup.
+PASS rule team | Korang ada berapa ramai staff di studio?
+   Kami ada 6 orang staf tetap di studio. Berapa orang yang turun pada hari majlis pula bergantung pada tempat, jumlah tetamu dan jadual.
+PASS rule unknown | Yang bertugas hari ni?
+   Saya kurang pasti. Saya dah minta perancang kami semak untuk anda.
+   Staff: Discussed Studio hours, Studio team. Lead wrote “Yang bertugas hari ni?”
+PASS rule team | How large is your team?
+   Our core studio team has 6 people. How many join you on the day depends on your venue, guest count and schedule.
+PASS rule human | Can I speak to your staff?
+   I’ve shared your message with our planning team.
+   Staff: Discussed Studio team. Lead wrote “Can I speak to your staff?”
+PASS rule unknown | How many staff will be at our wedding?
+   I’m not sure about that. I’ve asked our planning team to check.
+   Staff: Lead wrote “How many staff will be at our wedding?”
+PASS rule quote | How big is your team? Can I get a quote?
+   We price each event individually. I’ve sent your plans for a quote.
+   Staff: Lead wrote “How big is your team? Can I get a quote?”
+{
+  matched: 7,
+  total: 7,
+  sent: 3,
+  unneeded: 0,
+  missed: 0,
+  replayed: 4,
+  failures: 0
+}
+Model requests 19 p50 ms 1448 p95 ms 3158

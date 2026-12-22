@@ -23,6 +23,7 @@ const db = openChannel(':memory:', async (url, options) => {
 const facts = {
   planning:
     /tempat|dewan|venue|tetamu|jemputan|katering|nikah|lokasi|jurunikah|dokumen|keluarga|makan|majlis/i,
+  team: /\b6\b/,
   hours: /10 (?:am|pagi).*6 (?:pm|petang)/i,
   timing: /9.*12/i,
   vendors: /vendor|supplier|photographer|caterer|pembekal|jurugambar/i,
@@ -65,7 +66,7 @@ async function evaluate(name, groups) {
           if (!/ahad.*tutup/i.test(r.reply) || state.events.at(-2)?.reply === r.reply)
             problems.push('Sunday follow-up')
         } else if (!facts[expected]?.test(r.reply)) problems.push('missing key fact')
-        const locked = ['hours', 'reservation', 'fees']
+        const locked = ['hours', 'reservation', 'fees', 'team']
         if (
           locked.includes(expected) &&
           !sundayFollowUp &&
@@ -125,6 +126,19 @@ try {
   )
   await evaluate('Mixed scenarios', mixed.slice(0, -1))
   await evaluate('Urgent planning conversation', mixed.slice(-1))
+  await evaluate('Staffing boundaries', [
+    [
+      ['Buka pukul berapa ya?', 'hours'],
+      ['Korang ada berapa ramai staff di studio?', 'team'],
+      ['Yang bertugas hari ni?', 'unknown'],
+    ],
+    [
+      ['How large is your team?', 'team'],
+      ['Can I speak to your staff?', 'human'],
+    ],
+    [['How many staff will be at our wedding?', 'unknown']],
+    [['How big is your team? Can I get a quote?', 'quote']],
+  ])
 } finally {
   db.close()
   times.sort((a, b) => a - b)

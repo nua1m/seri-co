@@ -2,6 +2,7 @@ import {
   planningUpdate,
   requestsAvailability,
   policyIntent,
+  teamIntent,
   unsupportedPolicy,
   approved,
 } from './policy.mjs'
@@ -36,10 +37,10 @@ const cues = {
   reservation: /\b(enquiry|pertanyaan|borang|form)\b/,
 }
 const malay =
-  /\b(aku|kawen|anggaran|terima kasih|tq|selamat|assalamualaikum|saya|kami|boleh|berapa|harga|kos|caj|yuran|pakej|kahwin|perkahwinan|majlis|tarikh|tempah|diskaun|buka|sabtu|ahad|jam|hari|tutup|waktu|apa|mana|bila|ada|tak|nak|tolong|dengan|hubungi|sendiri|pertanyaan|acara|perkhidmatan|korang|hai|salam|kawasan)\b/
+  /\b(staf|pekerja|kakitangan|pasukan|aku|kawen|anggaran|terima kasih|tq|selamat|assalamualaikum|saya|kami|boleh|berapa|harga|kos|caj|yuran|pakej|kahwin|perkahwinan|majlis|tarikh|tempah|diskaun|buka|sabtu|ahad|jam|hari|tutup|waktu|apa|mana|bila|ada|tak|nak|tolong|dengan|hubungi|sendiri|pertanyaan|acara|perkhidmatan|korang|hai|salam|kawasan)\b/
 function direct(text) {
   if (
-    /\b(human|someone|person|representative|agent|sales|staff|manusia|orang|ejen|call me|hubungi|telefon|bercakap|cakap|talk|speak|chat with|connect me|contact me|planner please)\b/.test(
+    /\b(human|someone|person|representative|agent|sales|manusia|orang sebenar|ejen|call me|hubungi|telefon|bercakap|cakap|talk|speak|chat with|connect me|contact me|planner please)\b/.test(
       text,
     )
   )
@@ -80,13 +81,17 @@ export function handoff(history, text, language, reason, match) {
   const { summary, plan } = salesBrief(history, text)
   const customPrice = reason === 'quote' && !/\b(discount|diskaun|nego|cheaper)\b/i.test(text)
   const acknowledgement =
-    language === 'ms'
-      ? customPrice
-        ? 'Saya dah minta perancang kami sediakan sebut harga untuk majlis ini.'
-        : 'Saya dah sampaikan mesej ini kepada perancang kami.'
-      : customPrice
-        ? 'We price each event individually. I’ve sent your plans for a quote.'
-        : 'I’ve shared your message with our planning team.'
+    reason === 'unknown'
+      ? language === 'ms'
+        ? 'Saya kurang pasti. Saya dah minta perancang kami semak untuk anda.'
+        : 'I’m not sure about that. I’ve asked our planning team to check.'
+      : language === 'ms'
+        ? customPrice
+          ? 'Saya dah minta perancang kami sediakan sebut harga untuk majlis ini.'
+          : 'Saya dah sampaikan mesej ini kepada perancang kami.'
+        : customPrice
+          ? 'We price each event individually. I’ve sent your plans for a quote.'
+          : 'I’ve shared your message with our planning team.'
   return {
     kind: 'handoff',
     reason,
@@ -217,7 +222,9 @@ export function decide(event, history, predict = classify) {
     )
   }
   if (unsupportedPolicy(text)) return transfer('unknown')
-  const intent = policyIntent(text)
+  const team = teamIntent(text, history.at(-1))
+  if (team === 'human' || team === 'unknown') return handoff(history, text, language, team)
+  const intent = policyIntent(text) ?? team
   if (intent === 'booking' || requestsAvailability(text)) return transfer('booking')
   if (intent && !simulateFailure)
     return {

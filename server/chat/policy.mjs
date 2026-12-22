@@ -3,6 +3,56 @@ import faq from '../../src/faq.json' with { type: 'json' }
 const normalize = (text) =>
   text.toLowerCase().normalize('NFKC').replace(/[’']/g, '').replace(/\s+/g, ' ').trim()
 
+const headcountWords = new Set(
+  'how big large many what whats the a is are there people work works in at for your do you have employ members of core team studio office employees staff staf size number count headcount total permanent to know i can may please hi hey hello korang anda berapa brp ada ramai orang org tetap bilangan jumlah pekerja pasukan kakitangan kerja bekerja kat dekat di sini situ saiz sebenarnya ya eh tu ni semua nak tahu tanya boleh wei weh bro'.split(
+    ' ',
+  ),
+)
+
+// A studio headcount is public. A live roster or a particular event assignment is not.
+export function teamIntent(text, previous) {
+  const t = normalize(text)
+  const staff = /\b(?:staff|staf|employees?|team|crew|kru|pasukan|kakitangan|pekerja|staffing)\b/
+  const workplace = /\b(?:people|orang|org)\b.*\b(?:work|kerja|bekerja|studio|office|pejabat)\b/
+  const roster =
+    /\b(?:shift|on duty|working today|in today|right now|today|tonight|tomorrow|now|bertugas|sekarang|skrg|hari (?:ni|ini)|malam ni|esok|on site|onsite|ditugaskan|assigned|attend|on the day|turn up|turun|datang)\b/
+  const followUp =
+    previous?.faq === 'team' &&
+    /^(?:and |what about |how about |kalau |yang )?(?:today|right now|now|on duty|tomorrow|hari ni|hari ini|sekarang|bertugas|esok)(?: pula)?[?.!]*$/.test(
+      t,
+    )
+  if (followUp) return 'unknown'
+  const aboutTeam =
+    previous?.faq === 'team' &&
+    /\b(?:duty|shift|bertugas|them|of you|daripada|berapa|how many)\b/.test(t)
+  if (!staff.test(t) && !workplace.test(t) && !aboutTeam) return
+  if (
+    /\b(?:(?:talk|speak|chat) (?:to|with)|connect me|(?:bercakap|cakap|sembang|sambung(?:kan)?) (?:dengan|dgn|saya|ke)|hubungi saya|call me|contact me|human please|staff please|staf please)\b/.test(
+      t,
+    ) &&
+    !/\b(?:dont|do not|tak nak|jangan|tak perlu|no need)\b/.test(t)
+  )
+    return 'human'
+  // Leave compound requests to the existing sale and booking checks.
+  if (
+    /\b(?:quote|quotation|discount|sebut ?harga|diskaun|book|reserve|tempah|slot|availability|semak|check availability|hold)\b/.test(
+      t,
+    )
+  )
+    return
+  const count =
+    /\b(?:how (?:many|big|large)|size|headcount|count|number of|berapa|brp|ramai|bilangan|saiz|jumlah)\b/
+  const assignment =
+    /\b(?:my|our|untuk|for|at)\b.*\b(?:wedding|event|majlis|kenduri|nikah|pax|tetamu|guests?)\b/.test(t)
+  const advice = /\b(?:suggest|recommend|need|perlu|cadang|should|patut)\b/.test(t)
+  if (!advice && (roster.test(t) || (assignment && count.test(t)))) return 'unknown'
+  // Only short headcount questions bypass the model. Unknown qualifiers, private
+  // contact details and questions with a second topic need separate interpretation.
+  const words = t.match(/[\p{L}\p{N}]+/gu) ?? []
+  if (!words.every((word) => headcountWords.has(word))) return
+  if (count.test(t) && (staff.test(t) || workplace.test(t))) return 'team'
+}
+
 // Match a question about the effect of submitting a form, not a request to hold a date.
 // An explicit action in another clause takes precedence.
 export function policyIntent(text) {
@@ -71,7 +121,7 @@ export function approved(id, lang) {
 // The model can select these topics. Only the studio supplies the actual policy text.
 export function controlledReply(result, text, previous) {
   const ids = [...new Set(result.sources)]
-  if (!ids.some((id) => ['hours', 'reservation', 'fees'].includes(id))) return
+  if (!ids.some((id) => ['hours', 'reservation', 'fees', 'team'].includes(id))) return
   if (
     ids.length === 1 &&
     ids[0] === 'hours' &&
