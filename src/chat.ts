@@ -128,6 +128,15 @@ export function initChat() {
     again.onclick = () => void request(pending)
     notice.replaceChildren(message + ' ', again)
   }
+  function expireChat() {
+    state = { owner: 'assistant', events: [] }
+    loaded = false
+    pending = undefined
+    sessionStorage.removeItem(retryKey)
+    sessionStorage.removeItem(threadKey)
+    notice.textContent = 'This conversation has expired. Use the pencil to start a new one.'
+    render()
+  }
   async function request(event?: RequestEvent) {
     if (busy) return
     const refocus = document.activeElement === input
@@ -147,6 +156,7 @@ export function initChat() {
         body: JSON.stringify(event ?? { thread, read: true }),
         signal: AbortSignal.timeout(50000),
       })
+      if (response.status === 410) return expireChat()
       if (!response.ok) {
         if ([409, 413, 422].includes(response.status)) {
           notice.textContent = 'This message couldn’t be sent. Please start a new conversation.'
@@ -189,6 +199,7 @@ export function initChat() {
         body: JSON.stringify({ thread, read: true }),
         signal: AbortSignal.timeout(8000),
       })
+      if (result.status === 410 && state === previous && !busy && !pending) return expireChat()
       if (!result.ok) throw Error()
       const next = await result.json()
       if (state !== previous || busy || pending) return
