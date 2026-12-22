@@ -21,13 +21,30 @@
         <path d="M2 12Q12 -3 22 12Q12 27 2 12Z" />
         <circle cx="12" cy="12" r="3" />
       </symbol>
-      <symbol id="person" viewBox="0 0 24 24">
-        <circle cx="12" cy="8" r="4" />
-        <path d="M4 21v-2a8 6 0 0 1 16 0v2" />
+      <symbol id="panel" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="3" />
+        <path d="M14 4v16" />
       </symbol>
-      <symbol id="info" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9" />
-        <path d="M12 11v5m0-9v.5" />
+      <symbol id="sprig" viewBox="0 0 32 32">
+        <path
+          d="M8 28Q15 19 20 10M12 22Q3 17 7 10Q14 13 12 22M14 19Q22 13 26 16Q23 23 14 19M17 15Q10 9 15 4Q19 8 17 15M19 11Q19 4 26 3Q26 9 19 11"
+        />
+      </symbol>
+      <symbol id="tulip" viewBox="0 0 32 32">
+        <path
+          d="M16 28V16Q9 16 9 5Q15 7 17 12M16 16Q23 16 23 5Q17 7 16 16M12 6L16 2L20 6M16 26Q8 26 6 17Q14 18 16 26M16 28Q17 20 26 16Q25 25 16 28"
+        />
+      </symbol>
+      <symbol id="bloom" viewBox="0 0 32 32">
+        <circle cx="16" cy="15" r="3" />
+        <path
+          d="M13 13C2 11 6 2 14 8C18 -2 26 6 21 12C33 11 29 23 21 20C24 30 12 30 13 21C4 27 0 15 11 15M16 12L15 8M19 14L22 12M19 17L22 20M15 18L13 21M13 15H9"
+        />
+      </symbol>
+      <symbol id="iris" viewBox="0 0 32 32">
+        <path
+          d="M16 27Q5 27 3 15Q13 15 16 27Q19 15 29 15Q27 27 16 27ZM16 27Q8 18 9 9L13 11M16 27Q24 18 23 9L19 11M16 22Q10 12 16 4Q22 12 16 22"
+        />
       </symbol>
     </svg>
     <main id="gate">
@@ -88,7 +105,7 @@
       <div id="workspace">
         <aside class="inbox">
           <div class="tools">
-            <h1>Conversations <span id="total"></span></h1>
+            <h1>Inbox</h1>
             <label class="search"
               ><svg viewBox="0 0 24 24">
                 <circle cx="10" cy="10" r="7" />
@@ -119,22 +136,23 @@
             <button class="icon" id="back" aria-label="Back to conversations">
               <svg><use href="#arrow" /></svg>
             </button>
-            <div class="avatar">
-              <svg><use href="#person" /></svg>
-            </div>
-            <div>
+            <div id="portrait"></div>
+            <div class="identity">
               <h2 id="guest"></h2>
               <div id="owner"></div>
             </div>
-            <button class="icon" id="details" aria-label="Conversation details">
-              <svg><use href="#info" /></svg>
+            <button id="details" aria-label="Conversation details" aria-haspopup="dialog">
+              <svg><use href="#panel" /></svg><span>Guest brief</span>
             </button>
           </div>
           <div id="messages" role="log" aria-label="Messages" tabindex="0"></div>
           <div id="actions">
+            <button id="latest" type="button" hidden>
+              <span>Latest messages</span><svg><use href="#arrow" /></svg>
+            </button>
             <p id="warning" role="alert"></p>
             <div id="join">
-              <p>Seri is answering this guest.</p>
+              <p>Take over to pause Seri and reply yourself.</p>
               <button id="take" class="primary">
                 Take over <svg><use href="#arrow" /></svg>
               </button>
@@ -144,8 +162,8 @@
                 <textarea
                   id="reply"
                   aria-label="Reply to guest"
-                  rows="2"
-                  placeholder="Write a reply…"
+                  rows="1"
+                  placeholder="Reply to guest…"
                   maxlength="1000"
                   required
                 ></textarea>
@@ -153,20 +171,16 @@
                   <svg><use href="#arrow" /></svg>
                 </button>
               </div>
-              <small
-                >Replying as the planning team
-                <span>Enter to send · Shift + Enter for a new line</span></small
-              >
             </form>
           </div>
         </section>
-        <aside id="notes" hidden>
+        <dialog id="notes" aria-labelledby="brief-title">
           <button id="dismiss" class="icon" aria-label="Close details">
             <svg viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5" /></svg>
           </button>
-          <div class="illustration">
-            <span class="caps">Seri &amp; Co.</span>
-            <h2>Guest <i>brief</i></h2>
+          <div class="brief-heading">
+            <span id="brief-guest" class="caps"></span>
+            <h2 id="brief-title">Guest <i>brief</i></h2>
           </div>
           <div class="facts">
             <div class="caps" id="reason-label"></div>
@@ -193,7 +207,7 @@
               </div>
             </dl>
           </div>
-        </aside>
+        </dialog>
       </div>
     </main>
   </body>

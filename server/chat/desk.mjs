@@ -2,8 +2,8 @@
 export function openDesk(db, read, uuid) {
   const revision = db.prepare('SELECT event_id FROM ad_events ORDER BY sequence DESC LIMIT 1')
   const inbox = db.prepare(
-    'WITH latest AS (SELECT thread,MAX(sequence) AS seq FROM ad_events GROUP BY thread) ' +
-      "SELECT a.thread,a.kind,a.received,CASE WHEN a.inbound='' THEN json_extract(a.outcome,'$.reply') " +
+    'WITH latest AS (SELECT thread,MIN(sequence) AS ref,MAX(sequence) AS seq FROM ad_events GROUP BY thread) ' +
+      "SELECT latest.ref,a.thread,a.kind,a.received,CASE WHEN a.inbound='' THEN json_extract(a.outcome,'$.reply') " +
       "ELSE a.inbound END AS preview,json_extract(h.outcome,'$.label') AS label " +
       'FROM latest JOIN ad_events a ON a.sequence=latest.seq ' +
       "LEFT JOIN ad_events h ON h.thread=a.thread AND h.kind='handoff' ORDER BY a.sequence DESC",

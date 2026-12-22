@@ -1,7 +1,14 @@
 import './styles/sales.css'
 import { find } from './dom'
 
-type Item = { thread: string; kind: string; received: string; preview: string; label?: string }
+type Item = {
+  ref: number
+  thread: string
+  kind: string
+  received: string
+  preview: string
+  label?: string
+}
 type Message = {
   id: string
   text: string
@@ -27,7 +34,7 @@ const search = find<HTMLInputElement>('#search'),
 const reply = find<HTMLTextAreaElement>('#reply'),
   send = find<HTMLButtonElement>('#send'),
   take = find<HTMLButtonElement>('#take')
-const notes = find('#notes'),
+const notes = find<HTMLDialogElement>('#notes'),
   workspace = find('#workspace'),
   live = find('#live')
 const drafts = new Map<string, string>()
@@ -46,8 +53,21 @@ function el(tag: string, css: string, value: string) {
   node.textContent = value
   return node
 }
-function guest(id: string) {
-  return 'Guest ' + id.slice(0, 5).toUpperCase()
+function guest(item: Item) {
+  return 'Guest ' + String(item.ref).padStart(3, '0')
+}
+function portrait(item: Item) {
+  const seed = item.ref
+  const motif = ['sprig', 'tulip', 'iris', 'bloom'][seed % 4]
+  const image = el('span', 'portrait tone-' + (seed % 5), '')
+  image.setAttribute('aria-hidden', 'true')
+  const ns = 'http://www.w3.org/2000/svg'
+  const svg = document.createElementNS(ns, 'svg')
+  const use = document.createElementNS(ns, 'use')
+  use.setAttribute('href', '#' + motif)
+  svg.append(use)
+  image.append(svg)
+  return image
 }
 function date(value: string) {
   return new Date(value.replace(' ', 'T') + 'Z')
@@ -64,36 +84,49 @@ function renderList() {
   const query = search.value.toLowerCase().trim()
   const waiting = items.filter((i) => category(i) === 'waiting').length
   document.title = (waiting ? '(' + waiting + ') ' : '') + 'Sales studio | Seri & Co.'
-  put('#total', String(items.length))
+  find('#count').hidden = waiting === 0
   put('#count', String(waiting))
   const focused = document.activeElement
+  const keptScroll = list.scrollTop
   const selected =
     focused instanceof HTMLElement && list.contains(focused) ? focused.dataset.thread : null
   list.replaceChildren()
   for (const item of items) {
     const status = category(item)
     if (filter !== 'all' && status !== filter) continue
-    if (![guest(item.thread), item.preview, item.label].join(' ').toLowerCase().includes(query)) continue
+    if (![guest(item), item.preview, item.label].join(' ').toLowerCase().includes(query)) continue
     const row = document.createElement('button')
     row.className = 'row ' + status
     row.dataset.thread = item.thread
     row.setAttribute('aria-pressed', String(item.thread === current.thread))
     const top = el('span', 'row-top', '')
-    top.append(el('strong', '', guest(item.thread)), el('time', '', hour(item.received)))
-    const bottom = el('span', 'row-bottom', '')
-    bottom.append(el('span', 'badge', labels[status]))
-    if (item.label) bottom.append(el('span', 'excerpt', item.label))
-    row.append(top, el('span', 'excerpt', (status === 'replied' ? 'You · ' : '') + item.preview), bottom)
+    top.append(el('strong', '', guest(item)))
+    const preview = el('span', 'excerpt', (status === 'replied' ? 'You · ' : '') + item.preview)
+    const summary = el('span', 'row-copy', '')
+    const marker = el(
+      'span',
+      'marker',
+      status === 'waiting' ? 'Needs reply' : status === 'assistant' ? 'Seri' : 'Replied',
+    )
+    marker.title = labels[status]
+    const meta = el('span', 'row-meta', '')
+    meta.append(marker, el('time', '', hour(item.received)))
+    top.append(meta)
+    summary.append(top, preview)
+    row.append(portrait(item), summary)
     row.onclick = () => {
       if (writing) return
       if (item.thread === current.thread) {
         workspace.classList.add('opened')
+        controls()
         log.scrollTop = log.scrollHeight
+        checkPosition()
       } else void refresh(item.thread)
     }
     list.append(row)
     if (selected === item.thread) row.focus({ preventScroll: true })
   }
+  list.scrollTop = keptScroll
   if (!list.childElementCount)
     list.append(
       el(
@@ -107,9 +140,32 @@ function renderList() {
       ),
     )
 }
-function message(who: string, text: string, role: string, time: string) {
+const latest = find<HTMLButtonElement>('#latest')
+function distanceFromEnd() {
+  return log.scrollHeight - log.scrollTop - log.clientHeight
+}
+function checkPosition() {
+  latest.hidden = distanceFromEnd() < 72
+  if (latest.hidden) put('#latest span', 'Latest messages')
+}
+latest.onclick = () => {
+  log.scrollTop = log.scrollHeight
+  log.focus({ preventScroll: true })
+}
+log.onscroll = checkPosition
+// A shorter viewport or a growing reply can hide new messages without firing a scroll event.
+new ResizeObserver(() => {
+  if (!log.clientHeight) return
+  if (latest.hidden) log.scrollTop = log.scrollHeight
+  checkPosition()
+}).observe(log)
+function message(who: string, text: string, role: string, time: string, paired = false) {
   const line = el('div', 'line ' + role, '')
-  line.append(el('small', '', who + '  ·  ' + hour(time)), el('p', '', text))
+  const meta = el('small', 'byline', '')
+  meta.append(el('span', 'speaker', who), el('time', '', hour(time)))
+  line.append(el('p', '', text))
+  if (!paired) line.append(meta)
+  line.title = who + ' · ' + hour(time)
   log.append(line)
 }
 function render(next: View) {
@@ -118,11 +174,12 @@ function render(next: View) {
   renderList()
   const id = next.thread
   find('#empty').hidden = !!id
-  find('#thread').hidden = notes.hidden = !id
+  find('#thread').hidden = !id
   if (!id) {
     reply.value = ''
     log.replaceChildren()
-    workspace.classList.remove('opened', 'show-notes')
+    workspace.classList.remove('opened')
+    notes.close()
     return
   }
   const switched = prev.thread !== id
@@ -140,14 +197,19 @@ function render(next: View) {
   if (switched) {
     reply.value = drafts.get(id) ?? ''
     put('#warning', '')
-    workspace.classList.remove('show-notes')
+    notes.close()
     notes.scrollTop = 0
   }
-  put('#guest', guest(id))
-  put('#owner', handoff ? 'Planning team · Seri paused' : 'Seri · AI assistant')
+  const item = next.items.find((i) => i.thread === id)!
+  put('#guest', guest(item))
+  put('#brief-guest', guest(item))
+  find('#portrait').replaceChildren(portrait(item))
+  put('#owner', handoff ? 'Seri paused' : 'With Seri')
+  reply.placeholder = 'Reply to ' + guest(item) + '…'
+  const follow = switched || last.sender === 'planner' || distanceFromEnd() < 72
   find('#join').hidden = !!handoff
   find('#compose').hidden = !handoff
-  const follow = switched || log.scrollHeight - log.scrollTop - log.clientHeight < 80
+  controls()
   const scroll = log.scrollTop
   log.replaceChildren()
   let day = ''
@@ -159,19 +221,27 @@ function render(next: View) {
     })
     if (day !== stamp) {
       day = stamp
-      log.append(el('div', 'day', stamp))
+      log.append(
+        el(
+          'div',
+          'day',
+          date(m.received).toDateString() === new Date().toDateString() ? 'Today' : stamp,
+        ),
+      )
     }
-    if (m.text) message('Guest', m.text, 'guest', m.received)
+    if (m.text) message('Guest', m.text, 'guest', m.received, Boolean(m.reply))
     if (m.reply && m.sender !== 'system')
       message(
-        m.sender === 'planner' ? 'You' : 'Seri · AI',
+        m.sender === 'planner' ? 'You' : 'Seri',
         m.reply,
         m.sender === 'planner' ? 'you' : 'seri',
         m.received,
       )
-    if (m.kind === 'handoff') log.append(el('div', 'transfer', m.label + ' · Seri paused'))
+    if (m.kind === 'handoff') log.append(el('div', 'transfer', m.label || 'Handed to planner'))
   }
   log.scrollTop = follow ? log.scrollHeight : scroll
+  if (!follow) put('#latest span', 'New messages')
+  checkPosition()
   put('#reason-label', handoff ? 'Handoff reason' : 'Current topic')
   put('#reason', handoff?.label || last.topic || 'Getting to know the guest')
   put('#summary', handoff?.summary || last.context || last.text)
@@ -191,9 +261,12 @@ function render(next: View) {
       hour(next.events[0]!.received),
   )
   put('#turns', String(next.events.filter((m) => m.text).length))
-  controls()
 }
 function controls() {
+  const pinned = distanceFromEnd() < 4
+  reply.style.height = 'auto'
+  reply.style.height = Math.min(148, Math.max(26, reply.scrollHeight)) + 'px'
+  if (pinned) log.scrollTop = log.scrollHeight
   send.disabled = writing || !reply.value.trim()
   take.disabled = reply.disabled = writing
 }
@@ -215,7 +288,8 @@ function lock(reason = '') {
   attempts.clear()
   password.value = reply.value = search.value = ''
   password.type = 'password'
-  workspace.classList.remove('opened', 'show-notes')
+  workspace.classList.remove('opened')
+  notes.close()
   document.title = 'Sales studio | Seri & Co.'
 }
 async function api(data: object) {
@@ -303,7 +377,12 @@ async function write(action: 'take' | 'reply') {
     controls()
   }
   await refresh()
-  if (!studio.hidden && !find('#compose').hidden) reply.focus()
+  if (
+    !studio.hidden &&
+    !find('#compose').hidden &&
+    (action === 'reply' || matchMedia('(pointer:fine)').matches)
+  )
+    reply.focus({ preventScroll: true })
 }
 reply.oninput = () => {
   put('#warning', '')
@@ -321,27 +400,31 @@ find<HTMLFormElement>('#compose').onsubmit = (e) => {
   void write('reply')
 }
 take.onclick = () => void write('take')
-search.oninput = renderList
+search.oninput = () => {
+  list.scrollTop = 0
+  renderList()
+}
 for (const button of document.querySelectorAll<HTMLButtonElement>('[data-filter]')) {
   button.onclick = () => {
+    list.scrollTop = 0
     filter = button.dataset.filter!
     for (const item of document.querySelectorAll('[data-filter]'))
       item.setAttribute('aria-pressed', String(item === button))
     renderList()
   }
 }
-find('#back').onclick = () => workspace.classList.remove('opened', 'show-notes')
+find('#back').onclick = () => {
+  workspace.classList.remove('opened')
+  list.querySelector<HTMLButtonElement>('[aria-pressed="true"]')?.focus({ preventScroll: true })
+}
 find('#details').onclick = () => {
-  workspace.classList.add('show-notes')
-  find('#dismiss').focus()
+  notes.showModal()
+  notes.scrollTop = 0
 }
-find('#dismiss').onclick = () => {
-  workspace.classList.remove('show-notes')
-  find('#details').focus()
+find('#dismiss').onclick = () => notes.close()
+notes.onclick = (e) => {
+  if (e.target === notes && e.clientX < notes.getBoundingClientRect().left) notes.close()
 }
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && workspace.classList.contains('show-notes')) find('#dismiss').click()
-})
 const reveal = find('#reveal')
 reveal.onclick = () => {
   password.type = password.type === 'password' ? 'text' : 'password'

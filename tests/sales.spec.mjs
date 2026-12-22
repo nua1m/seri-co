@@ -34,7 +34,13 @@ test('private studio, automatic transfer and live two-way planner messages survi
     await page.click('[data-filter=waiting]')
     await page.fill('#search', '350 tetamu')
     await page.click('.row')
+    await expect(page.locator('#guest')).toHaveText(/^Guest [0-9]{3,}$/)
+    await expect(page.locator('#notes')).not.toBeVisible()
+    await page.click('#details')
+    await expect(page.locator('#reason')).toBeVisible()
     await expect(page.locator('#reason')).toContainText('Requested a person')
+    await page.keyboard.press('Escape')
+    await expect(page.locator('#details')).toBeFocused()
     await expect(page.locator('#messages')).toContainText('350 tetamu')
     await page.fill('#reply', 'Boleh, saya Nisa. Dah ada tarikh pilihan? <b>KL</b>')
     await page.route('**/api/sales', async (route) => {
@@ -63,6 +69,20 @@ test('private studio, automatic transfer and live two-way planner messages survi
       sameSite: 'Strict',
       path: '/api/sales',
     })
+    await page.setViewportSize({ width: 1024, height: 480 })
+    await expect
+      .poll(() => page.locator('#messages').evaluate((box) => box.scrollTop))
+      .toBeGreaterThan(72)
+    await page.locator('#messages').evaluate((box) => {
+      box.scrollTop = 0
+    })
+    await expect(page.locator('#latest')).toBeVisible()
+    await send(visitor, 'Kalau wedding di KL boleh?')
+    await expect(page.locator('#latest')).toHaveText('New messages')
+    await page.click('#latest')
+    await expect(page.locator('#latest')).toBeHidden()
+    await expect(page.locator('#messages .line').last()).toBeInViewport()
+    await expect(page.locator('#reply')).toHaveValue('Unsent draft')
     await page.click('#logout')
     await expect(page.locator('#password')).toBeVisible()
     await page.context().addCookies(cookies)
@@ -88,6 +108,7 @@ test('phone inbox can take over an AI conversation before automatic transfer', a
     await page.click('#details')
     await expect(page.locator('#notes')).toBeVisible()
     await page.click('#dismiss')
+    await expect(page.locator('#notes')).not.toBeVisible()
     await page.click('#take')
     await expect(visitor.locator('#chat-status')).toContainText('planning team')
     await expect(visitor.locator('#transcript')).toContainText('sertai')
