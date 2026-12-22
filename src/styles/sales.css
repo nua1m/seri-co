@@ -952,3 +952,12 @@ dd {
     background: transparent;
   }
 }
+#plan {
+  margin: 16px 0 24px;
+}
+#plan dd {
+  text-align: right;
+}
+#summary-label {
+  margin: 16px 0 8px;
+}

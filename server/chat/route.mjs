@@ -1,6 +1,6 @@
 import { policyIntent, unsupportedPolicy, approved } from './policy.mjs'
 import faq from '../../src/faq.json' with { type: 'json' }
-import { customerBudget } from './planner.mjs'
+import { salesBrief } from './brief.mjs'
 import { classify, tokenize } from './model.mjs'
 
 const reasons = {
@@ -71,19 +71,7 @@ export function languageFor(text, history) {
 }
 export function handoff(history, text, language, reason, match) {
   const [label, next] = reasons[reason]
-  const prior = [...new Set(history.filter((h) => h.topic).map((h) => h.topic))]
-  const budget = customerBudget(text, history)
-  const summary =
-    (budget && !history.at(-1)?.context?.includes(budget) ? 'Customer budget ' + budget + '. ' : '') +
-    (history.at(-1)?.context
-      ? history.at(-1).context + ' '
-      : prior.length
-        ? 'Discussed ' + prior.join(', ') + '. '
-        : '') +
-    'Lead wrote “' +
-    text.slice(0, 150) +
-    (text.length > 150 ? '…' : '') +
-    '”'
+  const { summary, plan } = salesBrief(history, text)
   const customPrice = reason === 'quote' && !/\b(discount|diskaun|nego|cheaper)\b/i.test(text)
   const acknowledgement =
     language === 'ms'
@@ -99,6 +87,7 @@ export function handoff(history, text, language, reason, match) {
     label,
     next,
     summary,
+    plan,
     match,
     language,
     reply: acknowledgement,
