@@ -20,11 +20,15 @@ for (const row of rows) {
   console.log('\n---', row.thread.slice(0, 8), transfer ? 'PLANNER' : 'ASSISTANT', '---')
   if (transfer) console.log(transfer.label, '\n', transfer.summary, '\n', transfer.next)
   for (const message of messages) {
-    console.log(message.received + ' UTC  Customer >', message.inbound)
-    if (message.reply) console.log('Seri >', message.reply)
+    if (message.inbound) console.log(message.received + ' UTC  Customer >', message.inbound)
+    if (message.reply)
+      console.log(
+        message.sender === 'planner' ? 'Planner >' : message.sender === 'system' ? 'Status >' : 'Seri >',
+        message.reply,
+      )
   }
   console.log(
-    messages.length,
+    messages.filter((m) => m.inbound).length,
     'received,',
     messages.filter((m) => m.reply).length,
     'sent,',

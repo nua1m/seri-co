@@ -5,14 +5,16 @@ A wedding studio receives enquiries from paid ads. People ask routine questions 
 
 ## 1. Demo scenarios
 
-For the OpenAI version, launch **Start Seri OpenAI.cmd** and wait for the connection check, then open http://127.0.0.1:4179/. If an old tab shows “Offline FAQ assistant”, refresh the homepage or go directly to 4179. The local fallback is available at http://127.0.0.1:4178/offline while the local server runs. Click **Ask Seri**. Keep a terminal in the project folder beside the browser. Use only fictional messages.
+For the OpenAI version, launch **Start Seri OpenAI.cmd** and wait for the connection check, then open http://127.0.0.1:4179/. If an old tab shows “Offline FAQ assistant”, refresh the homepage or go directly to 4179. The local fallback is available at http://127.0.0.1:4178/offline while the local server runs. Click **Ask Seri**. Sign in at `/sales` in a second window on the same site. See [local setup](README.md#sales-studio) if needed. Use only fictional messages.
 
 | Action | What to point at |
 | --- | --- |
 | Click **Are you open on Saturdays?** | The studio answers from the shared FAQ. |
 | Type “Great, can you book me for this Saturday?” | The chat header changes to “With our planning team”. No date was booked. |
-| Run `npm run desk` in the terminal | The new handoff includes the reason, summary, suggested next action and conversation. This report is separate from the customer browser. |
-| Type “What does planning cost?” | Run `npm run desk` again. The totals are 3 received, 2 sent and 1 handoff. The acknowledgement is included in the sent count. |
+| Select **Needs reply** in the sales studio | The new handoff includes the reason, summary, suggested next action and conversation. This report is separate from the customer browser. |
+| Type “What does planning cost?” | The planner sees the new question. The assistant stays quiet. |
+| Reply as the planner | The guest receives a message labelled **Planning team**. The conversation moves to **Replied**. The next guest message moves it back to **Needs reply**. |
+| In a fresh chat ask about hours and click **Take over** under **With Seri** | The guest sees a join notice. Even a model reply already in progress is suppressed once the planner owns the chat. |
 | Start a new thread with the pencil | Try “We’re getting married next week”, then “I want a dark, moody theme”. Add “No green, and we only have the weekend to DIY it. What comes first?” Check whether the suggestions adapt to the time limit and colour preference. |
 | Click the pencil to start a new thread | Try “When do you guys shut for the day?” to exercise the configured language model. GPT paraphrases the approved facts, and the server records which FAQ entries the model cited. |
 | Start a new conversation and ask “Sabtu buka tak?” | Follow with “Kalau Ahad?” then “Saya nak tempah hari Sabtu”. |
@@ -77,7 +79,7 @@ On the final sample, 11 of 11 automatic answers matched the expected approved wo
 The main risk is over-escalation. Too many unnecessary transfers recreate the original workload. A good next experiment is to collect anonymised, human-labelled paraphrases with permission and measure incorrect answers, missed transfers and staff workload on a fresh test set.
 
 **AI assistance disclosure**  
-Codex assisted with the implementation, synthetic FAQ, examples, tests and documentation. The built-in image tool generated the fictional photography. Verification included TypeScript compilation, 35 unit tests, 9 browser and HTTP tests, three evaluation sets, a packaged-server smoke test and a rollback drill. The tests cover a lost network response after a successful handoff, concurrent retries, invalid events, server restart and safe display of customer text.
+Codex assisted with the implementation, synthetic FAQ, examples, tests and documentation. The built-in image tool generated the fictional photography. Verification included TypeScript compilation, 37 unit tests, 11 browser and HTTP tests, three evaluation sets, a packaged-server smoke test and a rollback drill. The tests cover a lost network response after a successful handoff, concurrent retries, invalid events, server restart and safe display of customer text.
 
 ## 5. CI and delivery
 
@@ -112,6 +114,6 @@ This test uses temporary storage. The drill verifies application rollback only. 
 
 ## 6. Know the boundaries
 
-Use synthetic messages only. The demo has a separate read-only local staff report. The hosted version uses a persistent database, request limits and a daily model allowance. Only the isolated test deployment accepts simulated failures. It sends no real message and reserves no date. The test-only failure switch throws a simulated classifier exception. A machine or database outage would require durable upstream retry.
+Use synthetic messages only. The [sales studio](src/sales.ts) uses [authenticated requests](server/sales.mjs) and [transactional staff writes](server/chat/desk.mjs). Both visible windows poll every 1.5 seconds. They send the last known event ID, so unchanged views get a small response. Read requests use separate rate limits and no model calls. The single owner account is designed for a solo demo. The hosted version uses a persistent database, request limits and a daily model allowance. Only the isolated test deployment accepts simulated failures. Planner replies reach the website chat only. The demo reserves no date. The test-only failure switch throws a simulated classifier exception. A machine or database outage would require durable upstream retry.
 
 For a live ad channel, verify the provider’s webhook signature, separate staff access from lead access, replace the demo switch with controlled fault testing, and store outgoing jobs in the same transaction as the decision. A worker can then retry delivery with provider-supported deduplication. Track delivery status, protect customer data and agree on retention and escalation times with the studio.

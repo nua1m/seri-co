@@ -25,6 +25,17 @@ export async function smoke(directory) {
     const script = html.match(/src="(\/assets\/index-[^"]+\.js)"/)[1]
     assert.equal((await fetch(root + script)).status, 200)
     console.log('PASS  Web page and compiled browser app served from packaged release')
+    const desk = await fetch(root + '/sales')
+    assert.equal(desk.status, 200)
+    const staffScript = (await desk.text()).match(/src="(\/assets\/sales-[^"]+\.js)"/)[1]
+    assert.equal((await fetch(root + staffScript)).status, 200)
+    const inbox = await fetch(root + '/api/sales', {
+      method: 'POST',
+      headers: { origin: root, 'content-type': 'application/json' },
+      body: JSON.stringify({ action: 'list' }),
+    })
+    assert.equal(inbox.status, 401)
+    console.log('PASS  Sales studio served and anonymous inbox access denied')
     const hours = event('Are you open on Saturdays?')
     const reply = await post(hours)
     assert.equal(reply.events[0].faq, 'hours')

@@ -1,3 +1,4 @@
+import { openSales, throttle } from './sales.mjs'
 import { publicLimits } from './public-demo.mjs'
 import http from 'node:http'
 import { gptHome, gptReady } from './preview.mjs'
@@ -70,6 +71,9 @@ const channel = openChannel(
       }
     : undefined,
 )
+const sales = openSales(join(root, '.data'), testing, published, channel.sales)
+const allowRead = throttle(360, 3600)
+const allowDesk = throttle(300, 1800)
 if (published) {
   const cleanup = () => {
     store.expire()
@@ -107,11 +111,11 @@ export const server = http.createServer(
     try {
       if (!hosts.has(req.headers.host)) return respond(403)
       const path = req.url.split('?')[0]
-      if (path === '/api/enquiries' || path === '/api/chat') {
+      if (path === '/api/enquiries' || path === '/api/chat' || path === '/api/sales') {
         if (req.method !== 'POST') return respond(405)
         if (!origins.has(req.headers.origin)) return respond(403)
         if (req.headers['content-type']?.split(';')[0].trim() !== 'application/json') return respond(415)
-        if (excessive() || (limits && !limits.allow(req.headers['x-seri-ip']))) return respond(429)
+
         const chunks = []
         let bytes = 0
         for await (const chunk of req) {
@@ -125,15 +129,31 @@ export const server = http.createServer(
         } catch {
           return respond(400)
         }
+        const ip = published ? req.headers['x-seri-ip'] : req.socket.remoteAddress
+        if (path === '/api/sales') {
+          if (!allowDesk(ip)) return respond(429)
+          const [code, body] = await sales.handle(parsed, ip, req, res)
+          return respond(code, body)
+        }
+        if (path === '/api/chat' && parsed?.read === true) {
+          if (!allowRead(ip)) return respond(429)
+        } else if (excessive() || (limits && !limits.allow(ip))) return respond(429)
         if (path === '/api/chat') {
           if (!testing && parsed?.simulateFailure !== undefined) return respond(422)
           if (parsed && !parsed.read && parsed.simulateFailure === undefined)
             parsed = { ...parsed, simulateFailure: false }
           const [status, result] = await channel.deliver(parsed, provider)
+          if (
+            parsed?.read &&
+            result.events?.at(-1)?.id === req.headers['x-last-event'] &&
+            result.events?.length
+          )
+            return respond(200, { unchanged: true })
           if (!testing && result.events) {
             return respond(status, {
               owner: result.owner,
-              events: result.events.map(({ id, text, reply, received }) => ({
+              events: result.events.map(({ id, text, reply, received, sender }) => ({
+                sender,
                 id,
                 text,
                 reply,
@@ -156,7 +176,7 @@ export const server = http.createServer(
         res.writeHead(302, { ...headers, Location: gptHome })
         return res.end()
       }
-      const asset = files.get(path)
+      const asset = files.get(['/sales', '/sales/'].includes(path) ? '/sales.html' : path)
       if (!asset) return respond(404)
       res.writeHead(200, {
         ...headers,
@@ -175,6 +195,7 @@ export const server = http.createServer(
 )
 server.on('close', () => {
   if (limits) limits.close()
+  sales.close()
   store.close()
   channel.close()
 })

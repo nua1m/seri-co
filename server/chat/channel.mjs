@@ -1,3 +1,4 @@
+import { openDesk } from './desk.mjs'
 import { DatabaseSync } from 'node:sqlite'
 import { decide } from './route.mjs'
 import { resolveMessage } from './language.mjs'
@@ -64,7 +65,8 @@ export function openChannel(file, transport) {
       return [200, { ...read(thread), duplicate: true }]
     }
     const history = read(thread)
-    if (history.events.length >= 100) return [413, {}]
+    if (history.events.filter((e) => e.text).length >= 100 || history.events.length >= 200)
+      return [413, {}]
     const outcome =
       history.owner === 'sales' ? { kind: 'paused' } : (prepared ?? decide(data, history.events))
     insert.run(thread, id, text, Number(simulateFailure), outcome.kind, JSON.stringify(outcome))
@@ -87,15 +89,21 @@ export function openChannel(file, transport) {
   async function processMessage(data, provider) {
     if (seen.get(data.id)) return receive(data)
     const history = read(data.thread)
-    if (history.owner === 'sales' || history.events.length >= 100) return receive(data)
+    if (
+      history.owner === 'sales' ||
+      history.events.filter((e) => e.text).length >= 100 ||
+      history.events.length >= 200
+    )
+      return receive(data)
     const outcome = await resolveMessage(data, history.events, provider, transport)
     return receive(data, outcome)
   }
   return {
     receive,
+    sales: openDesk(db, read, uuid),
     async deliver(data, provider) {
       if (!validEvent(data)) return [422, {}]
-      if (data.read) return receive(data)
+      if (data.read) return handle(data)
       const previous = queue.get(data.thread) ?? Promise.resolve()
       const next = previous.catch(() => {}).then(() => processMessage(data, provider))
       queue.set(data.thread, next)

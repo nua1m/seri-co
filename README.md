@@ -24,7 +24,22 @@ The SQLite experimental warning on Node 24 is expected. If starting with source 
 
 Click **Ask Seri** at the bottom right. Use the pencil to start another conversation. Enter sends and Shift+Enter adds a line. Pick Bahasa Melayu to switch the starter questions. Replies follow the message language. Closing the panel keeps your place in this tab.
 
-The customer sees just the chat. Run `npm run desk` from this folder for a separate read-only view of the five most recently active local conversations, including their handoff notes. It never contacts a real planner. See [the walkthrough](WALKTHROUGH.md) and [pipeline log](evidence/pipeline.txt) for sample results and replay checks.
+## Sales studio
+
+Sign in at [/sales](https://seri.nuaim.my/sales) on the same host as the guest. Use **Needs reply** to find an automatic handoff, or select **With Seri** and press **Take over**. The planner can reply directly. Messages appear in the guest's open chat. Start a new thread to talk to the assistant again. Use fictional details only.
+
+The studio has a single owner password. A fresh clone starts locked. To set your own local password, run these commands in PowerShell from the project folder, then open http://127.0.0.1:4178/sales after starting the server.
+
+```powershell
+$OutputEncoding = [System.Text.UTF8Encoding]::new($false)
+$secret = Read-Host "New local password (12 to 128 characters)" -AsSecureString
+try { [Net.NetworkCredential]::new('', $secret).Password | node tools/set-sales-password.mjs }
+finally { $secret.Dispose() }
+```
+
+Keep the generated scrypt verifier in the server's private `.data/sales-auth.json` outside the release. Replacing the file invalidates existing sessions. The server stores hashed session IDs. Sessions expire after eight hours or on sign-out. The password for the in-memory browser tests has no effect on hosted or local production data.
+
+The optional `npm run desk` command prints the five most recent local conversations. See [the walkthrough](WALKTHROUGH.md) and [pipeline log](evidence/pipeline.txt) for sample results and replay checks.
 
 ### Model setup
 
@@ -107,7 +122,7 @@ The API checks host, origin, media type, body size, field values and dates in Ma
 
 Chat events persist separately in .data/chat.sqlite3 with up to 100 incoming messages per conversation. The current thread ID and a pending retry live in session storage in this tab. Use synthetic data only. The local sales report is separate from the chat. The thread ID is a lookup key, not staff authentication. Starting a new lead retains the old records in SQLite.
 
-The public demo runs in a separate container on a private Docker network. It requires production mode, the OpenAI provider, an exact HTTPS origin in `SERI_PUBLIC_ORIGIN`, a key mounted at `/run/secrets/openai_key`, and writable `.data` storage. Its proxy overwrites `X-Seri-IP` with the visitor address. Never expose the Node port directly. It limits each address to 18 submissions a minute and allows 150 model requests across the demo per UTC day. A cleanup job removes inactive conversations and old enquiries after roughly a day. The handoff is simulated. A human does not receive a notification.
+The public demo runs in a separate container on a private Docker network. It requires production mode, the OpenAI provider, an exact HTTPS origin in `SERI_PUBLIC_ORIGIN`, a key mounted at `/run/secrets/openai_key`, and writable `.data` storage. Its proxy overwrites `X-Seri-IP` with the visitor address. Never expose the Node port directly. It limits each address to 18 submissions a minute and allows 150 model requests across the demo per UTC day. A cleanup job removes inactive conversations and old enquiries after roughly a day. The planner sees handoffs inside the open sales studio. There are no external notifications or real bookings.
 
 For a real launch, replace the sample business information, confirm content rights and privacy requirements, deploy behind HTTPS, configure trusted origins, protect staff access, and add appropriate per-client rate limits, data retention, monitoring and backups.
 

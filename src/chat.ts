@@ -2,7 +2,13 @@ import { find } from './dom'
 import faq from './faq.json'
 
 type RequestEvent = { thread: string; id: string; text: string }
-type Entry = { id: string; text: string; reply?: string; received: string }
+type Entry = {
+  id: string
+  text: string
+  reply?: string
+  sender?: 'planner' | 'system'
+  received: string
+}
 type Conversation = { owner: 'assistant' | 'sales'; events: Entry[] }
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, text: string, style = '') {
@@ -83,13 +89,19 @@ export function initChat() {
     }
     log.append(welcome)
     for (const e of messages) {
-      log.append(element('p', e.text, 'bubble lead'))
+      if (e.text) log.append(element('p', e.text, 'bubble lead'))
       if (e.reply) log.append(element('p', e.reply, 'bubble bot'))
-      log.append(element('time', clock(e.received), e.reply ? '' : 'right'))
+      log.append(
+        element(
+          'time',
+          (e.sender === 'planner' ? 'Planning team · ' : '') + clock(e.received),
+          e.reply ? '' : 'right',
+        ),
+      )
     }
     if (pending && !messages.some((e) => e.id === pending?.id))
       log.append(element('p', pending.text, 'bubble lead'))
-    if (busy && pending) {
+    if (busy && pending && !owned) {
       const typing = element('div', '', 'bubble bot typing')
       typing.setAttribute('aria-label', 'Seri is typing')
       typing.append(element('i', ''), element('i', ''), element('i', ''))
@@ -163,6 +175,39 @@ export function initChat() {
       if (refocus && dialog.open && !input.disabled) input.focus({ preventScroll: true })
     }
   }
+  // Never overwrite a draft or a newer submission with an earlier poll.
+  let syncing = false
+  async function sync() {
+    const previous = state
+    const last = previous.events.at(-1)
+    if (!last || !dialog.open || document.hidden || !loaded || busy || pending || syncing) return
+    syncing = true
+    try {
+      const result = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Last-Event': last.id },
+        body: JSON.stringify({ thread, read: true }),
+        signal: AbortSignal.timeout(8000),
+      })
+      if (!result.ok) throw Error()
+      const next = await result.json()
+      if (state !== previous || busy || pending) return
+      if (notice.textContent === 'Reconnecting…') notice.textContent = ''
+      if (next.unchanged) return
+      const scroll = log.scrollTop
+      const nearEnd = log.scrollHeight - scroll - log.clientHeight < 64
+      state = next
+      render()
+      if (!nearEnd) log.scrollTop = scroll
+    } catch {
+      if (state === previous && !busy && !pending && !notice.textContent)
+        notice.textContent = 'Reconnecting…'
+    } finally {
+      syncing = false
+    }
+  }
+  setInterval(sync, 1500)
+  document.addEventListener('visibilitychange', sync)
   function submit(text: string) {
     if (!text.trim() || busy || pending || !loaded) return
     void request({ thread, id: crypto.randomUUID(), text: text.trim() })
@@ -192,7 +237,10 @@ export function initChat() {
   find('#ask-seri').onclick = () => {
     dialog.showModal()
     if (!loaded) void request()
-    else render()
+    else {
+      render()
+      void sync()
+    }
     if (matchMedia('(pointer: fine)').matches && !input.disabled) input.focus({ preventScroll: true })
   }
 }
