@@ -143,3 +143,77 @@ test('a planner keeps current facts after manual takeover, corrections and retri
   assert.deepEqual(view.plan, { guests: 140, location: 'Penang' })
   assert.equal(view.events.length, 3)
 })
+test('follow-up about Sunday uses the approved closed sentence only', async () => {
+  for (const [lang, text] of [
+    ['en', 'How about Sunday?'],
+    ['ms', 'Kalau Ahad pulak?'],
+  ]) {
+    const result = await answer(
+      text,
+      'The venue is open all day.',
+      ['hours'],
+      [{ sources: ['hours'], reply: source('hours')[lang] }],
+      lang,
+    )
+    assert.equal(result.reply, source('hours')[lang].split('. ').at(-1))
+  }
+})
+test('an urgent tentative date is planning context and checking that date is a booking', async () => {
+  const text = 'aku rushing gila, maybe in 2 weeks. anggaran kawen 12 februari.'
+  const history = [
+    {
+      text: 'Boleh bantu saya urus majlis?',
+      reply: 'Kalau tarikh dah dekat, minta kami semak jadual dulu.',
+      language: 'ms',
+    },
+  ]
+  let options
+  const r = await converse({ text }, history, async (_, init) => {
+    options = JSON.parse(init.body).text.format.schema.properties.action.enum
+    return Response.json({
+      status: 'completed',
+      output: [
+        {
+          type: 'message',
+          content: [
+            {
+              type: 'output_text',
+              text: JSON.stringify({
+                action: 'answer',
+                reply: 'Tempat untuk 7 Januari dah ada ke?',
+                sources: [],
+                context: 'Tentative date',
+                language: 'ms',
+              }),
+            },
+          ],
+        },
+      ],
+    })
+  })
+  assert.equal(options.includes('booking'), false)
+  assert.equal(r.kind, 'reply')
+  assert.equal(decide({ text }, history).language, 'ms')
+  assert.equal(decide({ text }, history).kind, 'reply')
+  for (const request of [
+    'Maybe 7 January, can you check availability?',
+    'Boleh semak slot 7 Januari?',
+    '7 Januari ada slot kosong tak?',
+    'Please book me for 7 January.',
+  ]) {
+    assert.equal((await answer(request, 'A suggestion', [], history)).reason, 'booking', request)
+  }
+  assert.equal((await answer('Maybe 7 January, I need a quote', 'A suggestion')).reason, 'quote')
+  assert.equal(
+    (await answer('Maybe 7 January, can I speak to a planner?', 'A suggestion')).reason,
+    'human',
+  )
+  assert.equal(
+    (
+      await converse({ text }, history, async () => {
+        throw Error()
+      })
+    ).reason,
+    'failure',
+  )
+})

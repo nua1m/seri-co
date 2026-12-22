@@ -1,5 +1,7 @@
 import { eventPlan } from './brief.mjs'
 import {
+  planningUpdate,
+  requestsAvailability,
   policyIntent,
   unsupportedPolicy,
   approved,
@@ -131,14 +133,27 @@ function safeAnswer(result) {
 }
 
 export async function generate(text, history, transport = fetch) {
+  const planning = planningUpdate(text)
+  const allowed = planning ? actions.filter((action) => action !== 'booking') : actions
+  const instructions =
+    plannerInstructions() +
+    (planning
+      ? '\nThe guest shared a tentative timeline. This is planning context, even if you previously suggested checking a schedule. Help them prioritise one practical step now. Treat the date as tentative. Do not repeat a generic timeline, offer a date check or claim availability. Answer in Malaysian Malay for casual Malay-English updates.'
+      : '')
   const result = await requestReply(
-    { input: recentInput(text, history), instructions: plannerInstructions(), schema },
+    {
+      input: recentInput(text, history),
+      instructions,
+      schema: planning
+        ? { ...schema, properties: { ...schema.properties, action: { type: 'string', enum: allowed } } }
+        : schema,
+    },
     transport,
   )
   if (
     !result ||
     Object.keys(result).length !== 5 ||
-    !actions.includes(result.action) ||
+    !allowed.includes(result.action) ||
     !['en', 'ms'].includes(result.language) ||
     !Array.isArray(result.sources) ||
     !result.sources.every((id) => ids.includes(id)) ||
@@ -154,7 +169,8 @@ export async function converse(event, history, transport = fetch) {
   const language = languageFor(text, history)
   const intent = policyIntent(text)
   if (unsupportedPolicy(text)) return handoff(history, text, language, 'unknown')
-  if (intent === 'booking') return handoff(history, text, language, 'booking')
+  if (intent === 'booking' || requestsAvailability(text))
+    return handoff(history, text, language, 'booking')
   if (intent && intent !== 'fees') {
     return {
       kind: 'reply',
@@ -179,7 +195,7 @@ export async function converse(event, history, transport = fetch) {
     }
     if (!['answer', 'clarify'].includes(result.action))
       return { ...handoff(history, text, result.language, result.action), ...metadata }
-    const fixed = controlledReply(result)
+    const fixed = controlledReply(result, text, history.at(-1))
     if (fixed) {
       result.reply = fixed
       result.action = 'answer'

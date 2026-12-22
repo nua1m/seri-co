@@ -1,3 +1,4 @@
+import { planningUpdate } from './policy.mjs'
 import { customerBudget } from './planner.mjs'
 
 // Rebuild from customer messages, including the one that triggers transfer.
@@ -43,7 +44,12 @@ export function eventPlan(events) {
   for (const { text } of events) {
     if (!text) continue
     for (const part of text.split(/[.!?;\n]+(?:\s+|$)/)) {
-      if (!part.trim() || tentative.test(part)) continue
+      if (!part.trim()) continue
+      if (planningUpdate(part) || tentative.test(part)) {
+        const proposed = [...part.matchAll(months)].at(-1)
+        if (proposed && planningUpdate(part) && !plan.date) plan.proposedDate = proposed[0]
+        if (tentative.test(part) || /\b(?:anggaran|belum pasti|tentative)\b/i.test(part)) continue
+      }
       inputs.push({ text: part })
       if (
         /\b(?:no longer|forget|ignore|abaikan|belum ada|tak jadi|belum pasti)\b.*\b(?:venue|location|city|lokasi|tempat)\b/i.test(
@@ -74,8 +80,10 @@ export function eventPlan(events) {
         if (
           !/^(?:may|mac)$/i.test(m[0]) ||
           /\b(?:in|bulan|pada|this|next)\s*$/i.test(part.slice(0, m.index))
-        )
+        ) {
           plan.date = m[0]
+          delete plan.proposedDate
+        }
       }
     }
   }
@@ -91,7 +99,7 @@ export function salesBrief(history, text) {
   const details = [
     plan.budget && 'Customer budget ' + plan.budget,
     plan.location,
-    plan.date,
+    plan.date || (plan.proposedDate && 'Tentative ' + plan.proposedDate),
     plan.guests && plan.guests + ' guests',
   ].filter(Boolean)
   // If there are structured facts, do not mix in the model's earlier headcount or venue.

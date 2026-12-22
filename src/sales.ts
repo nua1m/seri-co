@@ -23,7 +23,7 @@ type Message = {
   topic?: string
 }
 type View = {
-  plan?: { location?: string; guests?: number; budget?: string; date?: string }
+  plan?: { location?: string; guests?: number; budget?: string; proposedDate?: string; date?: string }
   latest?: string
   items: Item[]
   events: Message[]
@@ -258,6 +258,7 @@ function render(next: View) {
     ['Location', next.plan?.location],
     ['Guest count', next.plan?.guests],
     ['Timing', next.plan?.date],
+    ['Tentative date', next.plan?.proposedDate],
     ['Guest budget', next.plan?.budget],
   ] as const) {
     if (!value) continue
