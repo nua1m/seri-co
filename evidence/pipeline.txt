@@ -24,55 +24,55 @@ dist/assets/cormorant-garamond-latin-500-normal-zIXX3Q-H.woff   31.37 kB
 dist/assets/cormorant-garamond-latin-400-italic-BLh7T8o8.woff   32.88 kB
 dist/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2            36.93 kB
 dist/assets/index-DrJF_504.css                                  35.10 kB │ gzip: 9.75 kB
-dist/assets/index-CLdO25LY.js                                   22.87 kB │ gzip: 9.31 kB
+dist/assets/index-L-nYylyr.js                                   22.91 kB │ gzip: 9.31 kB
 
-✓ built in 327ms
+✓ built in 396ms
 
 > seri-co-events@1.0.0 test
 > node --test tests/*.test.mjs
 
-✔ selects a compatible listed model when the old one is missing (50.8289ms)
-✔ a scoped key can skip listing and recover from a model 404 (16.8028ms)
-✔ quota error stops immediately and provider text is discarded (15.5003ms)
-(node:18428) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ selects a compatible listed model when the old one is missing (46.0394ms)
+✔ a scoped key can skip listing and recover from a model 404 (6.967ms)
+✔ quota error stops immediately and provider text is discarded (6.6692ms)
+(node:6100) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
-✔ each published question retrieves exactly the published English answer (10.8849ms)
-✔ uncertain answers, timeouts and invalid model output go to sales (3.6904ms)
-✔ replay, conflict, ownership, context and later messages survive a restart (122.2481ms)
-✔ synthetic service failure and invalid requests (2.3056ms)
-(node:23660) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ each published question retrieves exactly the published English answer (11.0017ms)
+✔ uncertain answers, timeouts and invalid model output go to sales (1.1916ms)
+✔ replay, conflict, ownership, context and later messages survive a restart (88.2661ms)
+✔ synthetic service failure and invalid requests (1.6639ms)
+(node:17620) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
-✔ even a familiar FAQ receives a generated reply from the approved source (69.7198ms)
-✔ short replies and corrections use only recent customer-visible messages and preferences (7.9217ms)
-✔ budget, exploratory dates and general planning requests can stay with Seri (64.0641ms)
-✔ mandatory transfers beat a model that wants to answer (1.0341ms)
-✔ model can ask one clarification and flag an indirect request for a planner (9.7408ms)
-✔ unsafe claims, unknown sources, repeated answers and failed API calls fail closed (24.0233ms)
-✔ live path deduplicates races and stops calling GPT once sales takes over (8.3565ms)
-(node:22356) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ even a familiar FAQ receives a generated reply from the approved source (56.4047ms)
+✔ short replies and corrections use only recent customer-visible messages and preferences (5.192ms)
+✔ budget, exploratory dates and general planning requests can stay with Seri (41.9255ms)
+✔ mandatory transfers beat a model that wants to answer (1.1241ms)
+✔ model can ask one clarification and flag an indirect request for a planner (7.7835ms)
+✔ unsafe claims, unknown sources, repeated answers and failed API calls fail closed (16.5444ms)
+✔ live path deduplicates races and stops calling GPT once sales takes over (7.3104ms)
+(node:19688) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
-✔ trims text and accepts an undecided date (2.5614ms)
-✔ rejects invalid dates and accepts a leap day (1.772ms)
-✔ rejects extra fields, invalid identifiers, event types, counts and missing contact details (0.5419ms)
-✔ a retry returns success and a conflicting reuse leaves the original untouched (1.7872ms)
-✔ a returning couple gets ideas even if a model keeps suggesting the introductory intent (17.9869ms)
-✔ exploring a wedding is different from requesting a date (3.6533ms)
-✔ language model only selects a topic, not the delivered wording (4.3569ms)
-✔ local model cannot smuggle generated copy through a classification (41.837ms)
-✔ customer budget follows corrections across the history window and never uses a bot estimate (27.3508ms)
-✔ recall and sales notes include the verified amount without authorising a studio quote (65.5251ms)
-✔ process and hypothetical questions reach GPT while direct requests still transfer (10.2768ms)
-✔ punctuation is cleaned on delivery in either language (3.662ms)
-✔ budget-only recall works without generated amounts and a new customer never inherits a budget (6.8002ms)
-✔ the launcher checks the live Seri page without sending conversation data (44.8934ms)
-✔ a stale or missing startup record and unrelated services leave the backup available (1.6589ms)
-✔ a theme after "not sure" cannot trigger the stock venue comparison (8.4845ms)
-✔ a tailored pricing follow-up uses the preceding FAQ and stays in the handoff notes (6.337ms)
-✔ exploration and other FAQ questions after pricing do not force a quote (0.6239ms)
-✔ a direct bilingual quote request or a price for a brief goes straight to sales (26.2002ms)
-(node:16664) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+✔ trims text and accepts an undecided date (2.5176ms)
+✔ rejects invalid dates and accepts a leap day (1.3095ms)
+✔ rejects extra fields, invalid identifiers, event types, counts and missing contact details (0.6053ms)
+✔ a retry returns success and a conflicting reuse leaves the original untouched (1.7454ms)
+✔ a returning couple gets ideas even if a model keeps suggesting the introductory intent (6.3123ms)
+✔ exploring a wedding is different from requesting a date (1.145ms)
+✔ language model only selects a topic, not the delivered wording (2.7771ms)
+✔ local model cannot smuggle generated copy through a classification (37.9754ms)
+✔ customer budget follows corrections across the history window and never uses a bot estimate (26.4336ms)
+✔ recall and sales notes include the verified amount without authorising a studio quote (50.9361ms)
+✔ process and hypothetical questions reach GPT while direct requests still transfer (9.2794ms)
+✔ punctuation is cleaned on delivery in either language (4.2501ms)
+✔ budget-only recall works without generated amounts and a new customer never inherits a budget (5.4057ms)
+✔ the launcher checks the live Seri page without sending conversation data (34.096ms)
+✔ a stale or missing startup record and unrelated services leave the backup available (1.0425ms)
+✔ a theme after "not sure" cannot trigger the stock venue comparison (7.475ms)
+✔ a tailored pricing follow-up uses the preceding FAQ and stays in the handoff notes (6.636ms)
+✔ exploration and other FAQ questions after pricing do not force a quote (0.3646ms)
+✔ a direct bilingual quote request or a price for a brief goes straight to sales (25.2959ms)
+(node:3112) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
-✔ public demo enforces the proxy header, per-address window and daily cap (11.6043ms)
+✔ public demo enforces the proxy header, per-address window and daily cap (7.848ms)
 ℹ tests 34
 ℹ suites 0
 ℹ pass 34
@@ -80,7 +80,7 @@ dist/assets/index-CLdO25LY.js                                   22.87 kB │ gzi
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 425.982
+ℹ duration_ms 349.4061
 
 > seri-co-events@1.0.0 evaluate
 > node tools/evaluate.mjs
@@ -109,26 +109,26 @@ Incorrect automatic replies 0
 > seri-co-events@1.0.0 test:ui
 > playwright test
 
-(node:28136) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(node:13776) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
 
 Running 9 tests using 1 worker
 
-(node:21332) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(node:24300) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
 (Use `node --trace-warnings ...` to show where the warning was created)
-  ok 1 tests\chat.spec.mjs:2:1 › lost response after a committed handoff is recovered when the chat reopens (1.0s)
-  ok 2 tests\chat.spec.mjs:23:1 › customer chat, ownership after refresh and new conversation (720ms)
-  ok 3 tests\chat.spec.mjs:45:1 › mobile Malay chat and safe transcript text (528ms)
-  ok 4 tests\chat.spec.mjs:58:1 › duplicate HTTP requests racing create one recorded outcome (30ms)
-  ok 5 tests\site.spec.mjs:3:1 › custom choices, keyboard controls and jumping between years (952ms)
-  ok 6 tests\site.spec.mjs:35:1 › carousel wraps around with buttons and arrow keys (461ms)
-  ok 7 tests\site.spec.mjs:66:1 › filter, plan a similar event, preview, edit, save and reset (879ms)
-  ok 8 tests\site.spec.mjs:88:1 › mobile menu, client validation and network retry (812ms)
+  ok 1 tests\chat.spec.mjs:2:1 › lost response after a committed handoff is recovered when the chat reopens (938ms)
+  ok 2 tests\chat.spec.mjs:23:1 › customer chat, ownership after refresh and new conversation (879ms)
+  ok 3 tests\chat.spec.mjs:45:1 › mobile Malay chat and safe transcript text (600ms)
+  ok 4 tests\chat.spec.mjs:58:1 › duplicate HTTP requests racing create one recorded outcome (29ms)
+  ok 5 tests\site.spec.mjs:3:1 › custom choices, keyboard controls and jumping between years (1.0s)
+  ok 6 tests\site.spec.mjs:35:1 › carousel wraps around with buttons and arrow keys (505ms)
+  ok 7 tests\site.spec.mjs:66:1 › filter, plan a similar event, preview, edit, save and reset (932ms)
+  ok 8 tests\site.spec.mjs:88:1 › mobile menu, client validation and network retry (795ms)
   ok 9 tests\site.spec.mjs:121:1 › server protects local data, validates inputs and deduplicates requests (34ms)
 
-  9 passed (7.2s)
-Deploying to isolated test environment local-1797918204098
-(node:27620) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+  9 passed (7.5s)
+Deploying to isolated test environment local-1797919210064
+(node:28160) ExperimentalWarning: SQLite is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
 PASS  Web page and compiled browser app served from packaged release
 PASS  Routine answer — Our Kuala Lumpur studio is open Monday to Saturday, 10 am to 6 pm (Malaysia time). We’re closed on Sundays.
@@ -136,4 +136,4 @@ PASS  Handoff — Discussed Studio hours. Lead wrote “Great, can you book me f
 PASS  Replayed both event IDs — still 2 messages, 2 outgoing including acknowledgement, 1 handoff
 PASS  Sales owns the chat — third message recorded without a bot reply
 PASS  Simulated AI failure — AI unavailable
-PASS  Active test release local-1797918204098 — smoke server stopped. Run npm run preview:test to reopen it.
+PASS  Active test release local-1797919210064 — smoke server stopped. Run npm run preview:test to reopen it.

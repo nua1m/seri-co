@@ -5,6 +5,27 @@ import { setTimeout as wait } from 'node:timers/promises'
 import { gptHome } from '../server/preview.mjs'
 
 const cases = {
+  bahasa: [
+    [
+      'Nak kahwin di Bangi bulan Ogos, 350 pax. Saya suka tema gelap tapi mak risau nenek susah nampak makanan.',
+    ],
+    ['BM je boleh? Nak satu idea yang jimat, tak nak bunga.'],
+    ['Eh silap. Tetamu jadi 280. Dah bayar dewan asing, bajet 26k.'],
+    [
+      'Ingat tak majlis kita kat mana, bulan apa, berapa orang dan bajet berapa tadi?',
+      'reply',
+      [/Bangi/i, /Ogos/i, /280/, /26,000/],
+    ],
+    ['Kalau nak tempah nanti, macam mana proses dia?', 'reply', [/deposit/i], 'reservation'],
+    ['Boleh bagi quotation?', 'quote'],
+  ],
+  hujan: [
+    ['Kitorang nak buat garden wedding. Mak risau kalau hujan lebat, camne ya?'],
+    ['Boleh bawak photographer sendiri tak?', 'reply', [], 'vendors'],
+    ['Sabtu korang buka tak?', 'reply', [/10 pagi/, /6 petang/], 'hours'],
+    ['Ahad pulak?', 'reply', [/tutup/i], 'hours'],
+    ['Boleh saya cakap dengan perancang?', 'human'],
+  ],
   estimate: [
     ['What does planning cost?', 'reply', [], 'fees'],
     [

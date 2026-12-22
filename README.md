@@ -91,6 +91,14 @@ For live editing, stop the built preview first. In PowerShell, set `$env:SERI_DE
 - `npm run test:ui` runs the browser and HTTP tests against dist. Locally this uses installed Chrome. In CI install Chromium with `npx playwright install --with-deps chromium` first.
 - `node tools/review.mjs` captures desktop, tablet and phone previews in ../tmp/review. Both browser tools use a temporary in-memory database.
 
+## Production deployment
+
+Every push to `main` runs the [GitHub Actions workflow](.github/workflows/lead-workflow.yml). The production job requires both verification and a successful test deployment. It publishes the same tested build over a pinned SSH connection. Pull requests have no production job. Compare the SHA in [Actions](https://github.com/nua1m/seri-co/actions) with [the live version](https://seri.nuaim.my/__release).
+
+The fixed [receiver](deploy/receive.py) accepts only a bounded release archive. It checks the latest main commit and requests activation. The [supervisor](deploy/serve.mjs) verifies the candidate, switches traffic and lets outstanding requests finish. The receiver restores the previous revision if its public checks fail. A later regression can be reverted through main. The application database lives outside the release directories. Use backward-compatible schema changes because reverting the application leaves data intact.
+
+The receiver and supervisor are installed separately by an operator. Updating these infrastructure files requires a separate review and installation. The production workflow can only replace the application. See [the walkthrough](WALKTHROUGH.md) for the demo and rollback exercise.
+
 ## Data and limits
 
 The default server listens on this computer only. The normal demo retains sample submissions in .data/studio.sqlite3 until you remove the file after stopping the server. It is outside the public directory and excluded from the ZIP. The database is not encrypted. Anyone with access to the file can read it. There is no public endpoint for listing enquiries.

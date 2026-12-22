@@ -81,7 +81,7 @@ Codex assisted with the implementation, synthetic FAQ, examples, tests and docum
 
 ## 5. CI and delivery
 
-**CI** means automatically checking changes before merging. **CD** means deploying a passing build to a test environment. A **smoke test** is a short check that the deployed workflow actually works.
+**CI** means automatically checking changes before merging. **CD** here means deploying a passing build to an isolated test environment and then promoting it to the VPS. A **smoke test** is a short check that the deployed workflow actually works.
 
 From the project folder use Node 24.11 or newer and installed Chrome. Run `npm ci` once after extracting the ZIP. Then run the pipeline.
 
@@ -96,7 +96,9 @@ npm run pipeline
 5. Show [the local run](evidence/pipeline.txt). Point to the passing checks, release ID and smoke results. The saved ZIP excludes generated release directories. Run the pipeline twice to create two local releases if you want to rehearse rollback in a fresh copy.
 
 **GitHub status**  
-[The workflow](.github/workflows/lead-workflow.yml) is configured for pull requests and pushes to main. The test deployment job depends on the checks and runs only on a main push. It uses the compiled artifact from that run, with read-only repository permissions and no model keys. Each hosted runner is temporary. The checked release is retained as an artifact for 14 days. No GitHub run has been performed for this workspace. Present the actual local pipeline log as local evidence. To activate GitHub Actions, the contents of seri-co must sit at the repository root, including .github.
+[The workflow](.github/workflows/lead-workflow.yml) runs checks on pull requests and pushes to main. Pull requests stop after verification. A passing push to main deploys a packaged site into an isolated test environment, smoke-tests the lead workflow and retains the tested directory for 14 days. The production job downloads that exact directory. No build step or project scripts run with the production credentials.
+
+The production environment allows only main. A restricted SSH command receives the bundle, checks the digest and verifies the commit is still the tip of main. The VPS starts the new version alongside the current one. It serves the new version only after the homepage and compiled script respond. The receiver checks the public revision, HTML and script. A failed activation restores the previous revision. GitHub independently checks the public revision again. See the [latest runs](https://github.com/nua1m/seri-co/actions) and compare the commit with the [live revision](https://seri.nuaim.my/__release). The OpenAI key stays on the server. No production credentials are available to pull request checks.
 
 **Rollback**  
 Run `npm run rollback` in the local project after two successful releases. It starts the previous release, repeats smoke tests and then switches the active file. Restart the test preview to pick it up. [The drill](evidence/rollback.txt) returned to the earlier release and restored the newer one. A hosted runner has no previous local directory. For hosted rollback, revert the change through review and let main redeploy, or redeploy a retained known-good release through a reviewed process.
@@ -106,6 +108,6 @@ This test uses temporary storage. The drill verifies application rollback only. 
 
 ## 6. Know the boundaries
 
-Use synthetic messages only. This is a loopback demo with a separate read-only staff report, a local database, a global rate limit and an explicit failure switch. It sends no real message and reserves no date. The test-only failure switch throws a simulated classifier exception. A machine or database outage would require durable upstream retry.
+Use synthetic messages only. The demo has a separate read-only local staff report. The hosted version uses a persistent database, request limits and a daily model allowance. Only the isolated test deployment accepts simulated failures. It sends no real message and reserves no date. The test-only failure switch throws a simulated classifier exception. A machine or database outage would require durable upstream retry.
 
 For a live ad channel, verify the provider’s webhook signature, separate staff access from lead access, replace the demo switch with controlled fault testing, and store outgoing jobs in the same transaction as the decision. A worker can then retry delivery with provider-supported deduplication. Track delivery status, protect customer data and agree on retention and escalation times with the studio.

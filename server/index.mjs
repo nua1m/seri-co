@@ -178,6 +178,6 @@ server.on('close', () => {
   store.close()
   channel.close()
 })
-server.listen(port, published ? '0.0.0.0' : '127.0.0.1', () =>
+server.listen(port, published && process.env.SERI_INTERNAL !== '1' ? '0.0.0.0' : '127.0.0.1', () =>
   console.log('Seri & Co.  ' + (published || 'http://127.0.0.1:' + port)),
 )

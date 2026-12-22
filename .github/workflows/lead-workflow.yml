@@ -20,6 +20,8 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run verify
+      - name: Test production release switching and rollback on disposable sites
+        run: python3 -B deploy/test_delivery.py
       - uses: actions/upload-artifact@v4
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
@@ -50,3 +52,48 @@ jobs:
           path: releases/
           if-no-files-found: error
           retention-days: 14
+
+  production:
+    name: Publish tested release to Seri
+    needs: deploy-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'nua1m/seri-co'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    environment:
+      name: production
+      url: https://seri.nuaim.my/
+    concurrency:
+      group: seri-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: tested-release-${{ github.sha }}
+          path: checked
+      - name: Pack the smoke-tested directory without rebuilding
+        run: |
+          set -euo pipefail
+          release=$(jq -er .current checked/active.json)
+          [[ "$release" =~ ^${GITHUB_SHA}-[0-9]+$ ]]
+          tar -C "checked/$release" -czf "$RUNNER_TEMP/seri.tar.gz" dist server src design
+      - name: Deliver over pinned SSH and verify the live revision
+        env:
+          SERI_TARGET: ${{ secrets.SERI_TARGET }}
+          SERI_KEY: ${{ secrets.SERI_DEPLOY_KEY }}
+          SERI_HOST: ${{ secrets.SERI_KNOWN_HOST }}
+        run: |
+          set -euo pipefail
+          umask 077
+          key="$RUNNER_TEMP/seri-key"
+          hosts="$RUNNER_TEMP/seri-known-hosts"
+          trap 'rm -f "$key" "$hosts"' EXIT
+          printf '%s\n' "$SERI_KEY" > "$key"
+          printf '%s\n' "$SERI_HOST" > "$hosts"
+          unset SERI_KEY SERI_HOST
+          bundle="$RUNNER_TEMP/seri.tar.gz"
+          digest=$(sha256sum "$bundle" | cut -d' ' -f1)
+          ssh -T -i "$key" -o BatchMode=yes -o ConnectTimeout=15 -o IdentitiesOnly=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$hosts" \
+            "$SERI_TARGET" "publish $GITHUB_SHA $digest" < "$bundle"
+          curl -fsS --max-time 12 https://seri.nuaim.my/__release | jq -e --arg rev "$GITHUB_SHA" '.sha == $rev'
+          echo "Verified https://seri.nuaim.my/ at $GITHUB_SHA" >> "$GITHUB_STEP_SUMMARY"

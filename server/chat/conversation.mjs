@@ -38,7 +38,7 @@ const policy = [
 function plannerInstructions() {
   // The demo can reload writing guidance without restarting the session that holds the API key.
   const voice = readFileSync(new URL('./planner.txt', import.meta.url), 'utf8')
-  return voice + '\n' + policy
+  return policy + '\n' + voice
 }
 
 function redact(text = '') {

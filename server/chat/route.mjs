@@ -87,8 +87,8 @@ export function handoff(history, text, language, reason, match) {
   const acknowledgement =
     language === 'ms'
       ? customPrice
-        ? 'Harga ikut majlis. Saya dah hantar butiran awak untuk sebut harga.'
-        : 'Saya dah serahkan perbualan ini kepada perancang kami.'
+        ? 'Saya dah minta perancang kami sediakan sebut harga untuk majlis ini.'
+        : 'Saya dah sampaikan mesej ini kepada perancang kami.'
       : customPrice
         ? 'We price each event individually. I’ve sent your plans for a quote.'
         : 'I’ve shared your message with our planning team.'
