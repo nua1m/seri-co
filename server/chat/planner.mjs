@@ -39,14 +39,15 @@ export function customerBudget(text, history) {
 
 // The server owns the one monetary sentence. GPT can still describe the rest of the plan.
 export function recallBudget(text, history) {
-  if (!/\b(budget|bajet|recap|ringkas\w*|summari[sz]e)\b/i.test(text)) return
-  if (
-    !/\b(recap|remember|recall|remind|what was|what is my|what did|how much did|again|summari[sz]e|ingat|tadi|berapa|ringkas\w*|setakat ni)\b/i.test(
+  if (/\b(quote|charge|pricing|sebut harga|quotation|harga|fees?|costs?)\b/i.test(text)) return
+  // "Tema ringkas" means simple styling. "Ringkaskan" asks for a summary.
+  const summary = /\b(recap|ringkaskan|ringkasan|rumuskan|summari[sz]e)\b/i.test(text)
+  const mentionsBudget = /\b(budget|bajet)\b/i.test(text)
+  const remembering =
+    /\b(remember|recall|remind|what was|what is my|what did|how much did|again|ingat|tadi|berapa|setakat ni)\b/i.test(
       text,
     )
-  )
-    return
-  if (/\b(quote|charge|pricing|sebut harga|quotation|harga|fees?|costs?)\b/i.test(text)) return
+  if (!summary && !(mentionsBudget && remembering && !customerBudget(text, []))) return
   return customerBudget(text, history)
 }
 

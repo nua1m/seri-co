@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { customerBudget, plannerCopy } from '../server/chat/planner.mjs'
+import { customerBudget, plannerCopy, recallBudget } from '../server/chat/planner.mjs'
 import { converse } from '../server/chat/conversation.mjs'
 
 process.env.OPENAI_API_KEY = 'tests-only'
@@ -42,6 +42,9 @@ test('customer budget follows corrections across the history window and never us
   assert.equal(customerBudget('budget 30k to 50k', history), undefined)
   assert.equal(customerBudget('bajet 1000 pax', []), undefined)
   assert.equal(customerBudget('What was my budget?', []), undefined)
+  assert.equal(recallBudget('Saya nak tema yang ringkas.', history), undefined)
+  assert.equal(recallBudget('Bajet 24k, berapa meja yang sesuai?', history), undefined)
+  assert.equal(recallBudget('Boleh ringkaskan rancangan tadi?', history), 'RM32,000')
 })
 
 test('recall and sales notes include the verified amount without authorising a studio quote', async () => {
