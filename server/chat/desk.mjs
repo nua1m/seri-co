@@ -1,3 +1,4 @@
+import { eventPlan, salesBrief } from './brief.mjs'
 // Staff events share the customer timeline and the one-handoff constraint.
 export function openDesk(db, read, uuid) {
   const revision = db.prepare('SELECT event_id FROM ad_events ORDER BY sequence DESC LIMIT 1')
@@ -20,9 +21,18 @@ export function openDesk(db, read, uuid) {
       items.find((item) => item.thread === data.thread) ??
       items.find((item) => item.kind === 'handoff' || item.kind === 'paused') ??
       items[0]
+    const events = selected ? read(selected.thread).events : []
+    const latest = events.findLast((e) => e.text)
     return [
       200,
-      { version, items, thread: selected?.thread, events: selected ? read(selected.thread).events : [] },
+      {
+        version,
+        items,
+        thread: selected?.thread,
+        events,
+        plan: eventPlan(events),
+        latest: latest?.text,
+      },
     ]
   }
   function write({ thread, id, action, text }) {
@@ -60,7 +70,7 @@ export function openDesk(db, read, uuid) {
           reason: 'manual',
           label: 'Planner takeover',
           language: last.language,
-          summary: last.context || last.text,
+          ...salesBrief(events.slice(0, -1), last.text),
           next: 'Introduce yourself and pick up where Seri left off.',
           reply:
             last.language === 'ms'

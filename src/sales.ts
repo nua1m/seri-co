@@ -22,7 +22,15 @@ type Message = {
   context?: string
   topic?: string
 }
-type View = { items: Item[]; events: Message[]; thread?: string; version: string; unchanged?: boolean }
+type View = {
+  plan?: { location?: string; guests?: number; budget?: string; proposedDate?: string; date?: string }
+  latest?: string
+  items: Item[]
+  events: Message[]
+  thread?: string
+  version: string
+  unchanged?: boolean
+}
 const gate = find('#gate'),
   studio = find('#studio'),
   login = find<HTMLFormElement>('#login')
@@ -244,7 +252,27 @@ function render(next: View) {
   checkPosition()
   put('#reason-label', handoff ? 'Handoff reason' : 'Current topic')
   put('#reason', handoff?.label || last.topic || 'Getting to know the guest')
-  put('#summary', handoff?.summary || last.context || last.text)
+  const plan = find('#plan')
+  plan.replaceChildren()
+  for (const [label, value] of [
+    ['Location', next.plan?.location],
+    ['Guest count', next.plan?.guests],
+    ['Timing', next.plan?.date],
+    ['Tentative date', next.plan?.proposedDate],
+    ['Guest budget', next.plan?.budget],
+  ] as const) {
+    if (!value) continue
+    const row = el('div', '', '')
+    row.append(el('dt', '', label), el('dd', '', String(value)))
+    plan.append(row)
+  }
+  plan.hidden = !plan.childElementCount
+  const newer = handoff && next.events.slice(next.events.indexOf(handoff) + 1).some((m) => m.text)
+  put(
+    '#summary-label',
+    newer ? 'Latest guest update' : handoff ? 'Handoff summary' : 'Latest guest message',
+  )
+  put('#summary', newer || !handoff ? next.latest || '' : handoff.summary || next.latest || '')
   put(
     '#next',
     last.kind === 'planner'
@@ -279,6 +307,7 @@ function lock(reason = '') {
   current = { items: [], events: [], version: '' }
   log.replaceChildren()
   list.replaceChildren()
+  find('#plan').replaceChildren()
   for (const selector of ['#guest', '#summary', '#reason', '#next', '#started', '#turns'])
     put(selector, '')
   filter = 'all'

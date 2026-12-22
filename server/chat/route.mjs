@@ -1,5 +1,12 @@
+import {
+  planningUpdate,
+  requestsAvailability,
+  policyIntent,
+  unsupportedPolicy,
+  approved,
+} from './policy.mjs'
 import faq from '../../src/faq.json' with { type: 'json' }
-import { customerBudget } from './planner.mjs'
+import { salesBrief } from './brief.mjs'
 import { classify, tokenize } from './model.mjs'
 
 const reasons = {
@@ -29,7 +36,7 @@ const cues = {
   reservation: /\b(enquiry|pertanyaan|borang|form)\b/,
 }
 const malay =
-  /\b(terima kasih|tq|selamat|assalamualaikum|saya|kami|boleh|berapa|harga|kos|caj|yuran|pakej|kahwin|perkahwinan|majlis|tarikh|tempah|diskaun|buka|sabtu|ahad|jam|hari|tutup|waktu|apa|mana|bila|ada|tak|nak|tolong|dengan|hubungi|sendiri|pertanyaan|acara|perkhidmatan|korang|hai|salam|kawasan)\b/
+  /\b(aku|kawen|anggaran|terima kasih|tq|selamat|assalamualaikum|saya|kami|boleh|berapa|harga|kos|caj|yuran|pakej|kahwin|perkahwinan|majlis|tarikh|tempah|diskaun|buka|sabtu|ahad|jam|hari|tutup|waktu|apa|mana|bila|ada|tak|nak|tolong|dengan|hubungi|sendiri|pertanyaan|acara|perkhidmatan|korang|hai|salam|kawasan)\b/
 function direct(text) {
   if (
     /\b(human|someone|person|representative|agent|sales|staff|manusia|orang|ejen|call me|hubungi|telefon|bercakap|cakap|talk|speak|chat with|connect me|contact me|planner please)\b/.test(
@@ -70,19 +77,7 @@ export function languageFor(text, history) {
 }
 export function handoff(history, text, language, reason, match) {
   const [label, next] = reasons[reason]
-  const prior = [...new Set(history.filter((h) => h.topic).map((h) => h.topic))]
-  const budget = customerBudget(text, history)
-  const summary =
-    (budget && !history.at(-1)?.context?.includes(budget) ? 'Customer budget ' + budget + '. ' : '') +
-    (history.at(-1)?.context
-      ? history.at(-1).context + ' '
-      : prior.length
-        ? 'Discussed ' + prior.join(', ') + '. '
-        : '') +
-    'Lead wrote “' +
-    text.slice(0, 150) +
-    (text.length > 150 ? '…' : '') +
-    '”'
+  const { summary, plan } = salesBrief(history, text)
   const customPrice = reason === 'quote' && !/\b(discount|diskaun|nego|cheaper)\b/i.test(text)
   const acknowledgement =
     language === 'ms'
@@ -98,6 +93,7 @@ export function handoff(history, text, language, reason, match) {
     label,
     next,
     summary,
+    plan,
     match,
     language,
     reply: acknowledgement,
@@ -220,8 +216,25 @@ export function decide(event, history, predict = classify) {
       'Sama-sama! Ada lagi yang saya boleh bantu?',
     )
   }
-  const reason = direct(normalized)
+  if (unsupportedPolicy(text)) return transfer('unknown')
+  const intent = policyIntent(text)
+  if (intent === 'booking' || requestsAvailability(text)) return transfer('booking')
+  if (intent && !simulateFailure)
+    return {
+      kind: 'reply',
+      language,
+      faq: intent,
+      topic: faq.find((item) => item.id === intent).title,
+      reply: approved(intent, language),
+    }
+  const reason = direct(normalized.replace(/\b\d+\s+orang\b/g, 'tetamu'))
   if (reason) return transfer(reason)
+  if (!simulateFailure && planningUpdate(text)) {
+    return social(
+      'Start with the guest count and venue so you can settle the layout and catering first. Is the venue sorted?',
+      'Saya cadangkan tetapkan jumlah tetamu dulu supaya senang pilih ruang dan susun katering. Tempat dah ada ke?',
+    )
+  }
   const last = history.at(-1)
   const followUp = planningFollowUp(normalized, history, language)
   if (followUp) return followUp

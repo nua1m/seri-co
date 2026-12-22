@@ -4,6 +4,16 @@ A fictional wedding and events studio in Kuala Lumpur. This English-language sit
 
 [Open the live demo](https://seri.nuaim.my/) · [Engineering walkthrough](WALKTHROUGH.md) · [CI results](https://github.com/nua1m/seri-co/actions)
 
+## Verify the workflow
+
+1. Open the [engineering walkthrough](WALKTHROUGH.md). Try “Are you open on Saturdays?” followed by “Great, can you book me for this Saturday?” In the studio, select **Needs reply** and open **Guest brief**. A follow-up stays with the human planner.
+2. In a new thread, share a tentative date such as “Maybe in two weeks, anggaran kawen 12 Februari”. Ask “Boleh semak slot 12 Februari?” to request a real availability check.
+3. See [PR checks](https://github.com/nua1m/seri-co/pull/1), [workflow smoke output](evidence/pipeline.txt) and [the synthetic GPT evaluation](evidence/gpt-evaluation.txt). On a new clone run `npm ci` and `npm run pipeline` with Node 24.11+ and Chrome installed.
+
+### Optional model evaluation
+
+Run `powershell.exe -NoProfile -File tools/seri-key.ps1 -Evaluate` with your saved Windows project key or `npm run evaluate:gpt` with OPENAI_API_KEY set in your environment. The Windows wrapper defaults to gpt-5.4-mini. For an equivalent comparison, specify the same SERI_OPENAI_MODEL on either platform. This spends API credits. SERI_EVAL_LIMIT limits requests per run (default 24, maximum 31). The evaluation keeps synthetic threads in memory and never posts to the hosted site. Review wording manually as well as the metrics. `npm run evaluate` measures a different offline classifier.
+
 ## Try a conversation
 
 Ask “What does planning cost?” and follow up with “Full planning in KL next month for 800 guests”. The first answer explains the fee policy. The second supplies a brief to price, so a planner takes over. The studio has no published rate card. A custom number would require a quote.
@@ -108,7 +118,7 @@ For live editing, stop the built preview first. In PowerShell, set `$env:SERI_DE
 
 ## Production deployment
 
-Every push to `main` runs the [GitHub Actions workflow](.github/workflows/lead-workflow.yml). The production job requires both verification and a successful test deployment. It publishes the same tested build over a pinned SSH connection. Pull requests have no production job. Compare the SHA in [Actions](https://github.com/nua1m/seri-co/actions) with [the live version](https://seri.nuaim.my/__release).
+Use a feature branch and open a pull request. The repository requires an up-to-date branch with passing checks before merge, including for the owner. A merge into `main` runs the [GitHub Actions workflow](.github/workflows/lead-workflow.yml). The production job requires both verification and a successful test deployment. It publishes the same tested build over a pinned SSH connection. Pull requests have no production job. Compare the SHA in [Actions](https://github.com/nua1m/seri-co/actions) with [the live version](https://seri.nuaim.my/__release).
 
 The fixed [receiver](deploy/receive.py) accepts only a bounded release archive. It checks the latest main commit and requests activation. The [supervisor](deploy/serve.mjs) verifies the candidate, switches traffic and lets outstanding requests finish. The receiver restores the previous revision if its public checks fail. A later regression can be reverted through main. The application database lives outside the release directories. Use backward-compatible schema changes because reverting the application leaves data intact.
 
@@ -122,7 +132,7 @@ The API checks host, origin, media type, body size, field values and dates in Ma
 
 Chat events persist separately in .data/chat.sqlite3 with up to 100 incoming messages per conversation. The current thread ID and a pending retry live in session storage in this tab. Use synthetic data only. The local sales report is separate from the chat. The thread ID is a lookup key, not staff authentication. Starting a new lead retains the old records in SQLite.
 
-The public demo runs in a separate container on a private Docker network. It requires production mode, the OpenAI provider, an exact HTTPS origin in `SERI_PUBLIC_ORIGIN`, a key mounted at `/run/secrets/openai_key`, and writable `.data` storage. Its proxy overwrites `X-Seri-IP` with the visitor address. Never expose the Node port directly. It limits each address to 18 submissions a minute and allows 150 model requests across the demo per UTC day. A cleanup job removes inactive conversations and old enquiries after roughly a day. The planner sees handoffs inside the open sales studio. There are no external notifications or real bookings.
+The public demo runs in a separate container on a private Docker network. It requires production mode, the OpenAI provider, an exact HTTPS origin in `SERI_PUBLIC_ORIGIN`, a key mounted at `/run/secrets/openai_key`, and writable `.data` storage. Its proxy overwrites `X-Seri-IP` with the visitor address. Never expose the Node port directly. It limits each address to 18 submissions a minute and allows 150 model requests across the demo per UTC day. A cleanup job removes inactive conversations and old enquiries after roughly a day. Hashed event and thread IDs block late retries for another seven days. The planner sees handoffs inside the open sales studio. There are no external notifications or real bookings.
 
 For a real launch, replace the sample business information, confirm content rights and privacy requirements, deploy behind HTTPS, configure trusted origins, protect staff access, and add appropriate per-client rate limits, data retention, monitoring and backups.
 

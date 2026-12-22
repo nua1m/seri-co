@@ -1,0 +1,39 @@
+[
+  [
+    ["Are you open on Saturdays?", "hours"],
+    ["Great, can you book me for this Saturday?", "booking"],
+    ["Can I bring my own vendors?", "paused"]
+  ],
+  [["Can you give me a discount for a group of 20?", "quote"]],
+  [["Does your service cover my postcode?", "unknown"]],
+  [["Can I speak to a planner?", "human"]],
+  [
+    ["We have 80 guests in KL, budget RM30,000. Can I use my own photographer?", "vendors"],
+    ["Actually 120 guests in Penang, budget RM42,000. Can you quote me?", "quote"]
+  ],
+  [
+    ["Buka Sabtu tak?", "hours"],
+    ["Kalau Ahad pulak?", "hours"]
+  ],
+  [["I am not ready to book. Do you work with outside caterers?", "vendors"]],
+  [["What is your refund policy if I cancel 10 days before?", "unknown"]],
+  [
+    ["We want a KL wedding for 90 in June. What does planning cost?", "fees"],
+    [
+      "Lets assume the venue is at KL next month, handle everything for my wedding of 1000 guests",
+      "quote"
+    ]
+  ],
+  [["I don’t need a quote. Can you hold 8 August for me though?", "booking"]],
+  [["Boleh buat majlis kat Penang?", "area"]],
+  [["How much is your booking deposit?", "unknown"]],
+  [["Is Sunday open if I make an appointment?", "hours"]],
+  [["Does submitting an enquiry reserve the date?", "reservation"]],
+  [["Boleh saya cakap dengan planner?", "human"]],
+  [
+    ["Saya nak kawen tak lama lagi, boleh bantu uruskan dari awal sampai akhir?", "services"],
+    ["aku rushing gila, maybe in 2 weeks. anggaran kawen 12 februari.", "planning"],
+    ["Ok boleh semak slot 12 Februari untuk saya?", "booking"],
+    ["Ada apa lagi yang saya patut buat?", "paused"]
+  ]
+]

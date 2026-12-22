@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import { openDesk } from './desk.mjs'
 import { DatabaseSync } from 'node:sqlite'
 import { decide } from './route.mjs'
@@ -36,6 +37,7 @@ export function openChannel(file, transport) {
  inbound TEXT NOT NULL, simulate INTEGER NOT NULL, kind TEXT NOT NULL,
  outcome TEXT NOT NULL, received TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
  );
+ CREATE TABLE IF NOT EXISTS retired_ids(fingerprint TEXT PRIMARY KEY, retired TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
  CREATE UNIQUE INDEX IF NOT EXISTS one_transfer ON ad_events(thread) WHERE kind='handoff';
  CREATE INDEX IF NOT EXISTS thread_order ON ad_events(thread,sequence);
  `)
@@ -50,8 +52,22 @@ export function openChannel(file, transport) {
     const events = rows.all(thread).map(({ outcome, ...data }) => ({ ...data, ...JSON.parse(outcome) }))
     return { owner: events.some((e) => e.kind === 'handoff') ? 'sales' : 'assistant', events }
   }
+  // Retain a short-lived duplicate marker, without retaining text, after the demo chat expires.
+  const fingerprint = (scope, id) =>
+    createHash('sha256')
+      .update(scope + ':' + id)
+      .digest('hex')
+  const remember = db.prepare('INSERT OR IGNORE INTO retired_ids(fingerprint) VALUES (?)')
+  const retired = db.prepare('SELECT 1 FROM retired_ids WHERE fingerprint IN (?,?) LIMIT 1')
+  function expired(data) {
+    return retired.get(
+      fingerprint('thread', data.thread),
+      data.read ? null : fingerprint('event', data.id),
+    )
+  }
   function handle(data, prepared) {
     if (!validEvent(data)) return [422, {}]
+    if (expired(data)) return [410, {}]
     if (data.read) return [200, read(data.thread)]
     const { id, thread, text, simulateFailure } = data
     const existing = seen.get(id)
@@ -87,6 +103,7 @@ export function openChannel(file, transport) {
   // Keep requests for a thread in order. No network call holds a database lock.
   const queue = new Map()
   async function processMessage(data, provider) {
+    if (expired(data)) return [410, {}]
     if (seen.get(data.id)) return receive(data)
     const history = read(data.thread)
     if (
@@ -114,9 +131,23 @@ export function openChannel(file, transport) {
       }
     },
     expire() {
-      db.exec(
-        "DELETE FROM ad_events WHERE thread IN (SELECT thread FROM ad_events GROUP BY thread HAVING MAX(received)<datetime('now','-1 day'))",
-      )
+      db.exec('BEGIN IMMEDIATE')
+      try {
+        db.exec("DELETE FROM retired_ids WHERE retired<datetime('now','-7 days')")
+        const old = db
+          .prepare(
+            "DELETE FROM ad_events WHERE thread IN (SELECT thread FROM ad_events GROUP BY thread HAVING MAX(received)<datetime('now','-1 day')) RETURNING thread,event_id",
+          )
+          .all()
+        for (const row of old) {
+          remember.run(fingerprint('event', row.event_id))
+          remember.run(fingerprint('thread', row.thread))
+        }
+        db.exec('COMMIT')
+      } catch (error) {
+        db.exec('ROLLBACK')
+        throw error
+      }
     },
     close: () => db.close(),
   }

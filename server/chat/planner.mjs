@@ -1,5 +1,5 @@
 const statedBudget =
-  /\b(?:budget|bajet)\b(?:\s+(?:of|is|was|now|to|it|kami|saya|kita|dah|baru|sekitar|around|about|roughly|max|jadi|update|sekarang|naik|turun|ke|dalam|lebih kurang))*\s*[:=]?\s*(?:rm|myr)?\s*(\d{1,3}(?:,\d{3})+|\d{1,7})(\.\d{1,2})?\s*(k|ribu)?\b/gi
+  /\b(?:budget|bajet|we can spend|i can spend|kami boleh belanja)\b(?:\s+(?:of|is|was|now|to|it|kami|saya|kita|dah|baru|sekitar|around|about|roughly|max|jadi|update|sekarang|naik|turun|ke|dalam|lebih kurang))*\s*[:=]?\s*(?:rm|myr)?\s*(\d{1,3}(?:,\d{3})+|\d{1,7})(\.\d{1,2})?\s*(k|ribu)?\b/gi
 
 export function hideBudgetInRecap(text) {
   return text
@@ -18,7 +18,8 @@ export function hideBudgetInRecap(text) {
 export function customerBudget(text, history) {
   const messages = [...history.map((e) => e.text), text]
   for (const message of messages.reverse()) {
-    if (!message || !/\b(budget|bajet)\b/i.test(message)) continue
+    if (!message || !/\b(budget|bajet|we can spend|i can spend|kami boleh belanja)\b/i.test(message))
+      continue
     if (
       /\b(?:forget|ignore|abaikan|lupakan|no fixed|belum ada|tak ada)\b.{0,12}\b(?:budget|bajet)\b/i.test(
         message,

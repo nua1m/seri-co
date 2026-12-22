@@ -25,7 +25,7 @@ const response = (values = {}) =>
 const ask = (text, history = [], provider = async () => response()) =>
   resolveMessage({ text }, history, 'openai', provider)
 
-test('even a familiar FAQ receives a generated reply from the approved source', async () => {
+test('GPT selects the hours source and the server sends the approved hours', async () => {
   let request
   const copy = 'Yes, we open at 10 am on Saturdays and close at 6 pm, Malaysia time.'
   const answer = await ask('Are you open on Saturdays?', [], async (url, options) => {
@@ -37,7 +37,8 @@ test('even a familiar FAQ receives a generated reply from the approved source', 
   assert.equal(request.text.format.strict, true)
   for (const item of faq) assert.ok(request.instructions.includes(item.en))
   assert.equal(answer.faq, 'hours')
-  assert.equal(answer.reply, copy)
+  assert.equal(answer.reply, faq.find((f) => f.id === 'hours').en)
+  assert.notEqual(answer.reply, copy)
   assert.equal(answer.kind, 'reply')
 })
 test('short replies and corrections use only recent customer-visible messages and preferences', async () => {

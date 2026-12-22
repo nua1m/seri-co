@@ -1,3 +1,4 @@
+import { DatabaseSync } from 'node:sqlite'
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { mkdtempSync, rmSync } from 'node:fs'
@@ -82,4 +83,40 @@ test('synthetic service failure and invalid requests', (t) => {
   ])
     assert.equal(chat.receive(bad)[0], 422)
   assert.equal(chat.receive({ ...e, simulateFailure: true })[1].events[0].reason, 'failure')
+})
+test('expired transcripts leave only bounded duplicate markers, even after restart', async (t) => {
+  const dir = mkdtempSync(join(tmpdir(), 'seri-expire-'))
+  const file = join(dir, 'demo.db')
+  let calls = 0
+  let chat = openChannel(file)
+  const db = new DatabaseSync(file)
+  t.after(() => {
+    db.close()
+    chat.close()
+    rmSync(dir, { recursive: true, force: true })
+  })
+  const first = event('Book me for Saturday')
+  chat.receive(first)
+  db.exec("UPDATE ad_events SET received=datetime('now','-25 hours')")
+  const active = event('Hi')
+  chat.receive(active)
+  chat.expire()
+  chat.close()
+  chat = openChannel(file, async () => {
+    calls++
+    throw Error()
+  })
+  assert.equal((await chat.deliver(first, 'openai'))[0], 410)
+  assert.equal((await chat.deliver({ ...first, thread: crypto.randomUUID() }, 'openai'))[0], 410)
+  assert.equal((await chat.deliver(event('Hi', first.thread), 'openai'))[0], 410)
+  assert.equal(chat.receive({ read: true, thread: first.thread })[0], 410)
+  assert.equal(chat.receive(active)[1].duplicate, true)
+  assert.equal(calls, 0)
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM ad_events').get().n, 1)
+  const markers = db.prepare('SELECT * FROM retired_ids').all()
+  assert.equal(markers.length, 2)
+  for (const row of markers) assert.match(row.fingerprint, /^[a-f0-9]{64}$/)
+  db.exec("UPDATE retired_ids SET retired=datetime('now','-8 days')")
+  chat.expire()
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM retired_ids').get().n, 0)
 })
