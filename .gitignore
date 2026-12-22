@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.data/
+*.sqlite*
+.env*
+*.log
+playwright-report/
+test-results/
+*.zip
+releases/
+*.dpapi
+*.pem
+*.key
+*.pfx
+*.secret
+*.env
+INTERVIEW.md

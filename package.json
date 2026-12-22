@@ -1,0 +1,32 @@
+{
+  "name": "seri-co-events",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24.11"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "start": "node server/index.mjs",
+    "desk": "node tools/desk.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:ui": "playwright test",
+    "evaluate": "node tools/evaluate.mjs",
+    "verify": "npm run build && npm test && npm run evaluate && npm run test:ui",
+    "pipeline": "npm run verify && node tools/deploy.mjs",
+    "rollback": "node tools/deploy.mjs --rollback",
+    "preview:test": "node tools/deploy.mjs --serve"
+  },
+  "devDependencies": {
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource/cormorant-garamond": "5.3.1",
+    "@playwright/test": "1.66.1",
+    "@tailwindcss/vite": "4.3.5",
+    "prettier": "3.10.3",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vite": "8.4.5"
+  }
+}

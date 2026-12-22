@@ -1,0 +1,52 @@
+name: Seri lead workflow
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.11.1
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run verify
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: checked-web
+          path: dist/
+          if-no-files-found: error
+  deploy-test:
+    needs: checks
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.11.1
+      - uses: actions/download-artifact@v4
+        with:
+          name: checked-web
+          path: dist/
+      - name: Deploy the checked build and smoke-test ad replies and handoffs
+        run: node tools/deploy.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tested-release-${{ github.sha }}
+          path: releases/
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,139 @@
+
+> seri-co-events@1.0.0 pipeline
+> npm run verify && node tools/deploy.mjs
+
+
+> seri-co-events@1.0.0 verify
+> npm run build && npm test && npm run evaluate && npm run test:ui
+
+
+> seri-co-events@1.0.0 build
+> tsc --noEmit && vite build
+
+vite v8.4.5 building client environment for production...
+transforming...
+✓ 13 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                 18.47 kB │ gzip: 4.96 kB
+dist/assets/cormorant-garamond-latin-400-normal-B-1hWBU7.woff2  22.87 kB
+dist/assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2  23.31 kB
+dist/assets/cormorant-garamond-latin-400-italic-Dc_OZ8oc.woff2  23.66 kB
+dist/assets/cormorant-garamond-latin-400-normal-B7YtguxJ.woff   30.98 kB
+dist/assets/cormorant-garamond-latin-500-normal-zIXX3Q-H.woff   31.37 kB
+dist/assets/cormorant-garamond-latin-400-italic-BLh7T8o8.woff   32.88 kB
+dist/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2            36.93 kB
+dist/assets/index-DrJF_504.css                                  35.10 kB │ gzip: 9.75 kB
+dist/assets/index-CLdO25LY.js                                   22.87 kB │ gzip: 9.31 kB
+
+✓ built in 327ms
+
+> seri-co-events@1.0.0 test
+> node --test tests/*.test.mjs
+
+✔ selects a compatible listed model when the old one is missing (50.8289ms)
+✔ a scoped key can skip listing and recover from a model 404 (16.8028ms)
+✔ quota error stops immediately and provider text is discarded (15.5003ms)
+(node:18428) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ each published question retrieves exactly the published English answer (10.8849ms)
+✔ uncertain answers, timeouts and invalid model output go to sales (3.6904ms)
+✔ replay, conflict, ownership, context and later messages survive a restart (122.2481ms)
+✔ synthetic service failure and invalid requests (2.3056ms)
+(node:23660) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ even a familiar FAQ receives a generated reply from the approved source (69.7198ms)
+✔ short replies and corrections use only recent customer-visible messages and preferences (7.9217ms)
+✔ budget, exploratory dates and general planning requests can stay with Seri (64.0641ms)
+✔ mandatory transfers beat a model that wants to answer (1.0341ms)
+✔ model can ask one clarification and flag an indirect request for a planner (9.7408ms)
+✔ unsafe claims, unknown sources, repeated answers and failed API calls fail closed (24.0233ms)
+✔ live path deduplicates races and stops calling GPT once sales takes over (8.3565ms)
+(node:22356) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ trims text and accepts an undecided date (2.5614ms)
+✔ rejects invalid dates and accepts a leap day (1.772ms)
+✔ rejects extra fields, invalid identifiers, event types, counts and missing contact details (0.5419ms)
+✔ a retry returns success and a conflicting reuse leaves the original untouched (1.7872ms)
+✔ a returning couple gets ideas even if a model keeps suggesting the introductory intent (17.9869ms)
+✔ exploring a wedding is different from requesting a date (3.6533ms)
+✔ language model only selects a topic, not the delivered wording (4.3569ms)
+✔ local model cannot smuggle generated copy through a classification (41.837ms)
+✔ customer budget follows corrections across the history window and never uses a bot estimate (27.3508ms)
+✔ recall and sales notes include the verified amount without authorising a studio quote (65.5251ms)
+✔ process and hypothetical questions reach GPT while direct requests still transfer (10.2768ms)
+✔ punctuation is cleaned on delivery in either language (3.662ms)
+✔ budget-only recall works without generated amounts and a new customer never inherits a budget (6.8002ms)
+✔ the launcher checks the live Seri page without sending conversation data (44.8934ms)
+✔ a stale or missing startup record and unrelated services leave the backup available (1.6589ms)
+✔ a theme after "not sure" cannot trigger the stock venue comparison (8.4845ms)
+✔ a tailored pricing follow-up uses the preceding FAQ and stays in the handoff notes (6.337ms)
+✔ exploration and other FAQ questions after pricing do not force a quote (0.6239ms)
+✔ a direct bilingual quote request or a price for a brief goes straight to sales (26.2002ms)
+(node:16664) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ public demo enforces the proxy header, per-address window and daily cap (11.6043ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 425.982
+
+> seri-co-events@1.0.0 evaluate
+> node tools/evaluate.mjs
+
+Development
+Correct topic or handoff reason 42 / 42
+Approved correct replies / replies sent 20 / 20
+Answerable questions resolved 20 / 20
+Incorrect automatic replies 0
+Validation
+Correct topic or handoff reason 28 / 28
+Approved correct replies / replies sent 13 / 13
+Answerable questions resolved 13 / 13
+Incorrect automatic replies 0
+Final sample
+Review {"text":"Are you open till late?","expected":"hours","actual":"unknown","match":{"id":"hours","score":0.247,"margin":0.247,"known":false,"contextual":false}}
+Review {"text":"What would it cost to hire you?","expected":"fees","actual":"unknown","match":{"id":"fees","score":0.479,"margin":0.479,"known":false,"contextual":false}}
+Review {"text":"Can I use outside vendors for my wedding?","expected":"vendors","actual":"unknown","match":{"id":"vendors","score":0.59,"margin":0.307,"known":false,"contextual":false}}
+Review {"text":"Do you plan private celebrations?","expected":"services","actual":"unknown","match":{"id":"services","score":0.757,"margin":0.491,"known":true,"contextual":false}}
+Review {"text":"If I send an enquiry is the date reserved?","expected":"reservation","actual":"unknown","match":{"id":"reservation","score":0.569,"margin":0.569,"known":false,"contextual":false}}
+Correct topic or handoff reason 25 / 30
+Approved correct replies / replies sent 11 / 11
+Answerable questions resolved 11 / 16
+Incorrect automatic replies 0
+
+> seri-co-events@1.0.0 test:ui
+> playwright test
+
+(node:28136) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 9 tests using 1 worker
+
+(node:21332) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok 1 tests\chat.spec.mjs:2:1 › lost response after a committed handoff is recovered when the chat reopens (1.0s)
+  ok 2 tests\chat.spec.mjs:23:1 › customer chat, ownership after refresh and new conversation (720ms)
+  ok 3 tests\chat.spec.mjs:45:1 › mobile Malay chat and safe transcript text (528ms)
+  ok 4 tests\chat.spec.mjs:58:1 › duplicate HTTP requests racing create one recorded outcome (30ms)
+  ok 5 tests\site.spec.mjs:3:1 › custom choices, keyboard controls and jumping between years (952ms)
+  ok 6 tests\site.spec.mjs:35:1 › carousel wraps around with buttons and arrow keys (461ms)
+  ok 7 tests\site.spec.mjs:66:1 › filter, plan a similar event, preview, edit, save and reset (879ms)
+  ok 8 tests\site.spec.mjs:88:1 › mobile menu, client validation and network retry (812ms)
+  ok 9 tests\site.spec.mjs:121:1 › server protects local data, validates inputs and deduplicates requests (34ms)
+
+  9 passed (7.2s)
+Deploying to isolated test environment local-1797918204098
+(node:27620) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  Web page and compiled browser app served from packaged release
+PASS  Routine answer — Our Kuala Lumpur studio is open Monday to Saturday, 10 am to 6 pm (Malaysia time). We’re closed on Sundays.
+PASS  Handoff — Discussed Studio hours. Lead wrote “Great, can you book me for this Saturday?” Confirm the event date and venue. Check availability before offering a slot.
+PASS  Replayed both event IDs — still 2 messages, 2 outgoing including acknowledgement, 1 handoff
+PASS  Sales owns the chat — third message recorded without a bot reply
+PASS  Simulated AI failure — AI unavailable
+PASS  Active test release local-1797918204098 — smoke server stopped. Run npm run preview:test to reopen it.

@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en-MY">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#222c1e" />
+    <meta
+      name="description"
+      content="Seri & Co. is a Kuala Lumpur wedding and event planning studio. Explore garden weddings, intimate dinners and island celebrations across Malaysia."
+    />
+    <meta name="robots" content="noindex" />
+    <title>Seri &amp; Co. | Weddings &amp; Events in Malaysia</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="preload" as="image" href="/images/garden.webp" fetchpriority="high" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <svg class="definitions" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <symbol id="flower" viewBox="-24 -24 48 48">
+          <g stroke="currentColor" stroke-width="1.15" stroke-linejoin="round" fill="none">
+            <path id="bud" d="M0 -2C-6 -7 -6 -16 0 -22C6 -16 6 -7 0 -2Z" />
+            <use href="#bud" transform="rotate(45)" />
+            <use href="#bud" transform="rotate(90)" />
+            <use href="#bud" transform="rotate(135)" />
+            <use href="#bud" transform="rotate(180)" />
+            <use href="#bud" transform="rotate(225)" />
+            <use href="#bud" transform="rotate(270)" />
+            <use href="#bud" transform="rotate(315)" />
+          </g>
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24"><path d="M2 12H21M14 5L21 12L14 19" /></symbol>
+        <symbol id="diagonal" viewBox="0 0 24 24"><path d="M5 19L19 5M5 5H19V19" /></symbol>
+        <symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M4 20L20 4" /></symbol>
+        <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+        <symbol id="tick" viewBox="0 0 24 24"><path d="m5 12 5 5 10-10" /></symbol>
+        <symbol id="calendar-icon" viewBox="0 0 24 24">
+          <rect x="3" y="5" width="18" height="16" rx="3" />
+          <path d="M7.5 3v4M16.5 3v4M3 10h18M7.5 14h.5m4 0h.5m4 0h.5M7.5 17h.5m4 0h.5" />
+        </symbol>
+        <symbol id="rings" viewBox="0 0 24 24">
+          <circle cx="8.5" cy="13" r="6.5" />
+          <circle cx="15.5" cy="13" r="6.5" />
+          <path d="m6 3.5 2.5 3 2.5-3Z" />
+        </symbol>
+        <symbol id="sparkle" viewBox="0 0 24 24">
+          <path d="M10 4Q11 12 18 13Q11 14 10 22Q9 14 2 13Q9 12 10 4ZM19 2v6m-3-3h6" />
+        </symbol>
+        <symbol id="office" viewBox="0 0 24 24">
+          <path
+            d="M2 21h20M4 21V4a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v17m0-13h6v13M8 7h2m-2 4h2m-2 4h2m7-3h.5m-.5 4h.5"
+          />
+        </symbol>
+      </defs>
+    </svg>
+    <a href="#work" class="skip">Skip to portfolio</a>
+    <header class="site-header" id="header">
+      <div class="frame flex items-center justify-between">
+        <a href="#home" class="brand" aria-label="Seri and Co. home">Seri <i>&amp;</i> Co.</a>
+        <nav aria-label="Main" class="primary flex items-center">
+          <a href="#work">Our work</a><a href="#services">Services</a><a href="#studio">The studio</a
+          ><a href="#faq">FAQs</a>
+        </nav>
+        <div class="flex items-center gap-4">
+          <button class="pill outline-btn" data-plan>
+            Enquire now <svg class="icon"><use href="#diagonal" /></svg>
+          </button>
+          <button class="hamburger" aria-label="Open menu" aria-controls="menu">
+            <span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section
+        id="home"
+        class="hero relative isolate text-white"
+        aria-label="Featured celebrations"
+        aria-roledescription="carousel"
+      >
+        <div class="scene absolute inset-0" aria-hidden="true">
+          <div class="scenery">
+            <img
+              class="scene-image active"
+              src="/images/garden.webp"
+              width="1672"
+              height="941"
+              fetchpriority="high"
+              alt=""
+            />
+          </div>
+          <div class="shade absolute inset-0"></div>
+          <div class="petals absolute inset-0"></div>
+        </div>
+        <div class="frame stage">
+          <div class="hero-copy">
+            <div class="eyebrow inline-flex items-center">
+              <span class="thread"></span> Weddings &amp; events
+            </div>
+            <h1>The art of<br /><em>celebration.</em></h1>
+            <p>Wedding planning and event design in Kuala Lumpur and across Malaysia.</p>
+            <a href="#work" class="pill pearl"
+              >Explore our work <svg class="icon down"><use href="#arrow" /></svg
+            ></a>
+          </div>
+          <div class="hero-foot flex items-center justify-between">
+            <div class="hero-controls flex items-center">
+              <button class="circle" data-move="-1" aria-label="Previous celebration">
+                <svg class="icon reverse"><use href="#arrow" /></svg>
+              </button>
+              <button class="circle" data-move="1" aria-label="Next celebration">
+                <svg class="icon"><use href="#arrow" /></svg>
+              </button>
+              <div class="counter flex items-center" aria-hidden="true">
+                <span id="current">01</span>
+                <div class="progress"><span></span></div>
+                <span id="total">03</span>
+              </div>
+            </div>
+            <button class="featured flex items-center" id="feature" aria-haspopup="dialog">
+              <span class="text-right" aria-live="polite" aria-atomic="true"
+                ><span id="couple">Aina &amp; Faris</span
+                ><span id="place">Janda Baik, Pahang</span></span
+              >
+              <span class="teaser"
+                ><img src="/images/gardenDetail.webp" width="84" height="62" alt="" /><svg class="icon">
+                  <use href="#diagonal" /></svg
+              ></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section frame" id="work">
+        <div class="section-head flex flex-wrap justify-between items-end gap-6">
+          <div>
+            <p class="kicker">01 / Portfolio</p>
+            <h2>Selected <em>celebrations</em></h2>
+          </div>
+          <div class="filters flex flex-wrap gap-2" role="group" aria-label="Filter the portfolio">
+            <button aria-pressed="true" data-filter="all">All</button>
+            <button aria-pressed="false" data-filter="Wedding">Weddings</button>
+            <button aria-pressed="false" data-filter="Private celebration">Private events</button>
+          </div>
+        </div>
+        <div id="collection" class="grid gap-x-7 gap-y-12 md:grid-cols-3"></div>
+      </section>
+
+      <section class="services section" id="services">
+        <div class="frame split grid">
+          <div>
+            <p class="kicker">02 / Services</p>
+            <h2>How we<br /><em>can help</em></h2>
+            <button class="text-link" data-plan>
+              Tell us about your event <svg class="icon"><use href="#diagonal" /></svg>
+            </button>
+          </div>
+          <div class="accordions">
+            <details name="services" open>
+              <summary>Full wedding planning</summary>
+              <p>
+                From the first venue visit to the last song. We take care of the budget, creative
+                direction, vendor bookings and the schedule for your ceremony and reception.
+              </p>
+              <button class="text-link" data-plan="Wedding">
+                Plan a wedding <svg class="icon"><use href="#diagonal" /></svg>
+              </button>
+            </details>
+            <details name="services">
+              <summary>Event design &amp; styling</summary>
+              <p>
+                Already have a venue and a date? We’ll shape the space with a palette, floor plan,
+                florals, linens and lighting, then manage installation on the day.
+              </p>
+              <button class="text-link" data-plan>
+                Discuss styling <svg class="icon"><use href="#diagonal" /></svg>
+              </button>
+            </details>
+            <details name="services">
+              <summary>Private celebrations</summary>
+              <p>
+                For a birthday, anniversary or dinner at home, we’ll design the table, coordinate the
+                menu with your caterer and make the evening flow at your pace.
+              </p>
+              <button class="text-link" data-plan="Private celebration">
+                Plan a celebration <svg class="icon"><use href="#diagonal" /></svg>
+              </button>
+            </details>
+            <details name="services">
+              <summary>Corporate events</summary>
+              <p>
+                We plan launches, brand dinners and company celebrations, from venue sourcing and guest
+                arrivals to production and stage management.
+              </p>
+              <button class="text-link" data-plan="Corporate event">
+                Discuss an event <svg class="icon"><use href="#diagonal" /></svg>
+              </button>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section frame studio grid md:grid-cols-2 items-center" id="studio">
+        <figure class="reveal">
+          <img
+            src="/images/atelier.webp"
+            alt="A planner arranging white flowers by the studio window"
+            width="1024"
+            height="1536"
+            loading="lazy"
+          />
+        </figure>
+        <div>
+          <p class="kicker">03 / The studio</p>
+          <h2>People first,<br /><em>flowers second.</em></h2>
+          <p>
+            Our first question is always about your guests. Who’s travelling the furthest? Which
+            traditions belong at the table? Who will be first on the dance floor?
+          </p>
+          <p>
+            We’re Seri &amp; Co., a planning and design studio based in Kuala Lumpur. Those small details
+            shape everything we do, from seating your family to timing the last toast.
+          </p>
+          <button data-plan class="text-link">
+            Meet with the studio <svg class="icon"><use href="#diagonal" /></svg>
+          </button>
+        </div>
+      </section>
+
+      <section class="section frame split grid faq" id="faq">
+        <div>
+          <p class="kicker">04 / FAQs</p>
+          <h2>Before <em>we begin</em></h2>
+        </div>
+        <div class="accordions" id="studio-faq"></div>
+      </section>
+    </main>
+    <footer>
+      <div class="frame text-center">
+        <svg class="floret" aria-hidden="true"><use href="#flower" /></svg>
+        <h2>Let’s plan <em>yours.</em></h2>
+        <button class="pill pearl" data-plan>
+          Enquire now <svg class="icon"><use href="#diagonal" /></svg>
+        </button>
+        <div class="legal flex items-center flex-wrap justify-between gap-5">
+          <a href="#home" class="brand">Seri <i>&amp;</i> Co.</a>
+          <span>Concept studio · Fictional events &amp; AI-generated photography</span>
+          <a href="#home" class="inline-flex items-center gap-3"
+            >Back to top <svg class="icon up"><use href="#arrow" /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+    <dialog id="menu" aria-label="Navigation">
+      <button data-close class="dismiss" aria-label="Close menu">
+        <svg class="icon"><use href="#close" /></svg>
+      </button>
+      <nav>
+        <a href="#work">Our work</a><a href="#services">Services</a><a href="#studio">The studio</a
+        ><a href="#faq">FAQs</a>
+      </nav>
+    </dialog>
+    <dialog id="story" aria-labelledby="story-title">
+      <button data-close class="dismiss" aria-label="Close story">
+        <svg class="icon"><use href="#close" /></svg>
+      </button>
+      <img class="story-image" alt="" />
+      <div class="story-body">
+        <p class="kicker" id="story-place"></p>
+        <h2 id="story-title"></h2>
+        <p id="story-text"></p>
+        <p class="palette" id="palette"></p>
+        <button class="text-link" id="inspire">
+          Plan a similar event <svg class="icon"><use href="#diagonal" /></svg>
+        </button>
+      </div>
+    </dialog>
+    <dialog id="enquiry" aria-labelledby="form-title">
+      <button data-close class="dismiss" aria-label="Close enquiry">
+        <svg class="icon"><use href="#close" /></svg>
+      </button>
+      <div class="planner grid">
+        <div id="preview" aria-hidden="true">
+          <div class="paper">
+            <svg class="floret"><use href="#flower" /></svg>
+            <p class="tiny">An invitation to</p>
+            <span id="paper-event">Our wedding</span><i id="paper-name"></i>
+            <p class="tiny" id="paper-place">Malaysia</p>
+            <p id="paper-date">Date to be decided</p>
+          </div>
+        </div>
+        <div class="form-area">
+          <p class="kicker">Seri &amp; Co. / Enquiry</p>
+          <h2 id="form-title">Your <em>celebration</em></h2>
+          <form id="brief" method="dialog">
+            <fieldset id="occasion">
+              <legend class="sr-only">Event details</legend>
+              <div>
+                <label for="event-trigger">Type of event</label
+                ><select name="event" required></select>
+              </div>
+              <label
+                >Venue or city<input
+                  name="city"
+                  maxlength="70"
+                  placeholder="e.g. Kuala Lumpur"
+                  required
+                  pattern=".*\S.*"
+              /></label>
+              <div class="pair">
+                <label
+                  >Guest count<input
+                    name="guests"
+                    type="number"
+                    required
+                    min="1"
+                    max="10000"
+                    placeholder="150"
+                    inputmode="numeric"
+                /></label>
+                <div>
+                  <label for="date-trigger">Preferred date <span>(optional)</span></label
+                  ><input name="date" type="date" />
+                </div>
+              </div>
+              <div>
+                <label for="inspiration-trigger">Design inspiration</label
+                ><select name="inspiration"></select>
+              </div>
+              <button type="button" class="pill dark" id="continue">
+                Continue <svg class="icon"><use href="#arrow" /></svg>
+              </button>
+            </fieldset>
+            <fieldset id="contact" hidden disabled>
+              <legend class="sr-only">Contact details</legend>
+              <label
+                >Your name<input
+                  name="name"
+                  required
+                  maxlength="80"
+                  pattern=".*\S.*"
+                  autocomplete="off"
+                  placeholder="Aina"
+              /></label>
+              <label
+                >Email address<input
+                  name="email"
+                  type="email"
+                  maxlength="180"
+                  required
+                  pattern=".+@.+\..+"
+                  autocomplete="off"
+                  placeholder="aina@example.com"
+              /></label>
+              <label
+                >What do you have in mind? <span>(optional)</span
+                ><textarea
+                  name="notes"
+                  maxlength="700"
+                  rows="3"
+                  placeholder="Tell us about your ideas or traditions."
+                ></textarea>
+              </label>
+              <p class="privacy">
+                Demo only. Use sample details. Enquiries are saved for this demo. No email is sent.
+              </p>
+              <div class="flex items-center gap-6">
+                <button class="back" type="button" id="back">Back</button
+                ><button class="pill dark" type="submit">
+                  Save enquiry <svg class="icon"><use href="#arrow" /></svg>
+                </button>
+              </div>
+            </fieldset>
+            <p id="problem" role="alert"></p>
+          </form>
+          <div hidden id="success" role="status">
+            <p>Your sample brief is saved on this device. No booking has been made.</p>
+            <p id="reference"></p>
+            <button class="pill dark" data-close>Return to site</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
+    <button id="ask-seri" aria-haspopup="dialog" aria-controls="concierge">
+      <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M21 11.5a9 9 0 0 1-9 9 10 10 0 0 1-4-.86L3 21l1.22-4.82a9 9 0 1 1 16.78-4.68Z" />
+        <path d="M8 10h8M8 14h5" />
+      </svg>
+      Ask Seri
+    </button>
+    <dialog id="concierge" aria-label="Chat with Seri">
+      <div class="chat-top">
+        <span class="chat-mark"
+          ><svg aria-hidden="true"><use href="#flower" /></svg
+        ></span>
+        <div>
+          <h2>Seri <em>&amp;</em> Co.</h2>
+          <p id="chat-status">AI wedding &amp; event assistant</p>
+        </div>
+        <button id="new-thread" aria-label="Start a new conversation" title="Start a new conversation">
+          <svg class="icon" viewBox="0 0 24 24">
+            <path
+              d="M12 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-6M18 2l4 4-11 11-5 1 1-5Z"
+            />
+          </svg>
+        </button>
+        <button data-close aria-label="Close chat">
+          <svg class="icon"><use href="#close" /></svg>
+        </button>
+      </div>
+      <section id="lead-chat" aria-label="Conversation">
+        <div id="transcript" role="log" aria-live="polite" aria-relevant="additions" tabindex="0"></div>
+        <div id="suggestions" aria-label="Suggested questions"></div>
+        <div id="chat-notice" role="status"></div>
+        <form id="chat-form">
+          <textarea
+            id="message"
+            rows="1"
+            placeholder="Message Seri…"
+            maxlength="500"
+            autocomplete="off"
+            aria-label="Your message"
+            required
+          ></textarea>
+          <button aria-label="Send message">
+            <svg class="icon"><use href="#arrow" /></svg>
+          </button>
+        </form>
+      </section>
+    </dialog>
+  </body>
+</html>

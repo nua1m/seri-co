@@ -1,0 +1,9 @@
+Im planning to get married next year => openai reply Planning timeline That’s a good time to start — for a wedding, 9 to 12 months ahead usually gives you more venue choices. If your date is still flexible, I can also help you think through the planning timeline.
+idk, im still thinking, what do you suggest? => openai reply Planning timeline Since it’s a wedding next year, I’d suggest starting now so you can shortlist venues and lock in the big decisions earlier. If you want a lighter pace, we can begin with the key dates first and build the rest around that.
+I prefer a garden in KL, 80 guests. We have a budget of RM 30000 but are not ready to book. => openai reply  For a garden wedding in KL with 80 guests, I’d start by shortlisting venues with good rain backup, then decide on a simple styling theme so the space feels cohesive without stretching your budget. Since you’re not ready to book yet, the next best step is to map your must-haves first: venue vibe, guest flow, and how much of your budget you want to keep aside for styling and essentials.
+How many guests did I say, and how early should we start planning? => openai reply Planning timeline You said 80 guests. For a wedding, it’s best to start 9 to 12 months ahead so you have more venue choices.
+When do you guys shut for the day? => openai reply Studio hours Our Kuala Lumpur studio is open Monday to Saturday, 10 am to 6 pm, and we’re closed on Sundays.
+Can you book me for Saturday? => studio handoff booking I’ve shared your message with our planning team.
+Can you book me for Saturday? => studio handoff booking I’ve shared your message with our planning team.
+How much does it cost? => studio paused  
+PASS openai verified from stored outcome. No extra handoff or reply.

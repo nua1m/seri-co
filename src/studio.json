@@ -1,0 +1,44 @@
+{
+  "events": ["Wedding", "Private celebration", "Corporate event"],
+  "collections": [
+    {
+      "id": "garden",
+      "names": "Aina & Faris",
+      "title": "A garden in bloom",
+      "location": "Janda Baik, Pahang",
+      "event": "Wedding",
+      "photo": "garden",
+      "detail": "gardenDetail",
+      "alt": "A newly married couple walking through white flowers beneath sunlit trees",
+      "detailAlt": "Chandeliers above a long garden table set with ivory flowers",
+      "description": "Aina and Faris wanted the intimacy of a family dinner, outdoors. We tucked their ceremony beneath the trees and ran a single long table through the garden. As the light faded, chandeliers came on above the flowers.",
+      "palette": "Moss, ivory and antique gold"
+    },
+    {
+      "id": "evening",
+      "names": "The Jasmine Dinner",
+      "title": "An evening in claret",
+      "location": "George Town, Penang",
+      "event": "Private celebration",
+      "photo": "candle",
+      "detail": "candle",
+      "alt": "Wine-red floral centrepieces and candlelight in a heritage dining hall",
+      "detailAlt": "Crystal glasses and dark red roses along a candlelit table",
+      "description": "For a milestone birthday in a heritage hall, we took our colours from the timber shutters and the last of the evening light. Low arrangements of red roses left the view across the table open for conversation.",
+      "palette": "Claret, blush and brass"
+    },
+    {
+      "id": "coast",
+      "names": "Leila & Adam",
+      "title": "Vows at sundown",
+      "location": "Langkawi, Kedah",
+      "event": "Wedding",
+      "photo": "coast",
+      "detail": "coastDetail",
+      "alt": "A silk-draped ceremony arch on a beach overlooking Langkawi at sunset",
+      "detailAlt": "A couple beneath a sheer veil in the evening light",
+      "description": "The couple wanted a sunset ceremony with the water in view. We tracked the tide, set the aisle along the sand and let the breeze move through soft lengths of silk. Dinner followed on the terrace.",
+      "palette": "Sand, peach and warm white"
+    }
+  ]
+}

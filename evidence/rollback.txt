@@ -1,0 +1,28 @@
+
+> seri-co-events@1.0.0 rollback
+> node tools/deploy.mjs --rollback
+
+Rolling back to local-1797914143450
+(node:21072) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  Web page and compiled browser app served from packaged release
+PASS  Routine answer — Our Kuala Lumpur studio is open Monday to Saturday, 10 am to 6 pm (Malaysia time). We’re closed on Sundays.
+PASS  Handoff — Discussed Studio hours. Lead wrote “Great, can you book me for this Saturday?” Confirm the event date and venue. Check availability before offering a slot.
+PASS  Replayed both event IDs — still 2 messages, 2 outgoing including acknowledgement, 1 handoff
+PASS  Sales owns the chat — third message recorded without a bot reply
+PASS  Simulated AI failure — AI unavailable
+PASS  Active test release local-1797914143450 — smoke server stopped. Run npm run preview:test to reopen it.
+
+> seri-co-events@1.0.0 rollback
+> node tools/deploy.mjs --rollback
+
+Rolling back to local-1797914186763
+(node:14344) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+PASS  Web page and compiled browser app served from packaged release
+PASS  Routine answer — Our Kuala Lumpur studio is open Monday to Saturday, 10 am to 6 pm (Malaysia time). We’re closed on Sundays.
+PASS  Handoff — Discussed Studio hours. Lead wrote “Great, can you book me for this Saturday?” Confirm the event date and venue. Check availability before offering a slot.
+PASS  Replayed both event IDs — still 2 messages, 2 outgoing including acknowledgement, 1 handoff
+PASS  Sales owns the chat — third message recorded without a bot reply
+PASS  Simulated AI failure — AI unavailable
+PASS  Active test release local-1797914186763 — smoke server stopped. Run npm run preview:test to reopen it.

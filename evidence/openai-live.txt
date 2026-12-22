@@ -1,0 +1,29 @@
+Seri & Co. | Live synthetic workflow check
+Verified launcher model  gpt-5.4-mini
+Startup check (UTC)  2026-12-22T05:02:55.587Z
+The opening messages use studio rules. The hours paraphrase uses the OpenAI API.
+
+2026-12-22 05:03:10 UTC  |  Im planning to get married next year
+studio / reply  |  Congratulations! We’d love to help you plan your wedding. Do you have a venue in mind, or are you still exploring options?
+
+2026-12-22 05:03:11 UTC  |  idk, im still thinking, what do you suggest?
+studio / reply  |  For a relaxed dinner with family, I’d start with a garden setting like our Janda Baik wedding. If you’d love a sunset ceremony, take a look at our Langkawi beach wedding. Which feels more like you, a garden or the coast?
+
+2026-12-22 05:03:11 UTC  |  I prefer the garden
+studio / reply  |  For a garden wedding, I’d look for a shaded ceremony spot and a covered dining area in case it rains. Would you like a planning timeline?
+
+2026-12-22 05:03:11 UTC  |  Yes please
+studio / reply  |  For a wedding, a lead time of 9 to 12 months gives you more venue choices. For smaller celebrations, start with 2 to 3 months. If the date is closer, ask us to check the schedule.
+
+2026-12-22 05:03:14 UTC  |  When do you guys shut for the day?
+openai / reply  |  Our Kuala Lumpur studio is open Monday to Saturday, 10 am to 6 pm (Malaysia time). We’re closed on Sundays.
+
+2026-12-22 05:03:14 UTC  |  Can you book me for Saturday?
+studio / handoff  |  I’ve passed this conversation to our planning team for review. No date has been reserved.
+
+2026-12-22 05:03:14 UTC  |  How much does it cost?
+studio / paused  |  No automated reply
+
+PASS  Replaying the booking event returned the same history.
+PASS  7 unique incoming events, 6 outgoing messages including 1 acknowledgement, 1 handoff.
+PASS  Final question was stored for sales without a bot reply.

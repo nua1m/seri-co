@@ -1,0 +1,51 @@
+[
+  {
+    "id": "hours",
+    "title": "Studio hours",
+    "question": "When is the studio open?",
+    "en": "Our Kuala Lumpur studio is open Monday to Saturday, 10 am to 6 pm (Malaysia time). We’re closed on Sundays.",
+    "ms": "Studio kami di Kuala Lumpur dibuka Isnin hingga Sabtu, 10 pagi hingga 6 petang (waktu Malaysia). Kami tutup pada hari Ahad."
+  },
+  {
+    "id": "area",
+    "title": "Service area",
+    "question": "Where do you plan events?",
+    "en": "We are based in Kuala Lumpur and plan events across Malaysia. For celebrations outside the Klang Valley, we include travel and site visits in your proposal.",
+    "ms": "Kami berpusat di Kuala Lumpur dan menguruskan majlis di seluruh Malaysia. Bagi majlis di luar Lembah Klang, perjalanan dan lawatan tapak disertakan dalam cadangan kami."
+  },
+  {
+    "id": "timing",
+    "title": "Planning timeline",
+    "question": "How early should we enquire?",
+    "en": "For a wedding, a lead time of 9 to 12 months gives you more venue choices. For smaller celebrations, start with 2 to 3 months. If the date is closer, ask us to check the schedule.",
+    "ms": "Untuk perkahwinan, mulakan 9 hingga 12 bulan lebih awal supaya lebih banyak pilihan tempat tersedia. Untuk majlis kecil, 2 hingga 3 bulan lebih awal. Jika tarikhnya lebih dekat, minta kami semak jadual."
+  },
+  {
+    "id": "fees",
+    "title": "Planning fees",
+    "question": "What does planning cost?",
+    "en": "We quote individually based on the venue, guest count, dates and scope. Share your plans and we’ll outline the planning fee separately from supplier costs.",
+    "ms": "Sebut harga bergantung pada tempat, jumlah tetamu, tarikh dan skop kerja. Kongsi rancangan anda dan kami akan asingkan yuran perancangan daripada kos pembekal."
+  },
+  {
+    "id": "vendors",
+    "title": "Outside vendors",
+    "question": "Can we bring our own vendors?",
+    "en": "Yes. Tell us who you’ve already booked. We can work with your chosen suppliers and help fill the remaining gaps.",
+    "ms": "Ya. Beritahu kami pembekal yang telah anda tempah. Kami boleh bekerjasama dengan mereka dan membantu mencari pembekal lain jika perlu."
+  },
+  {
+    "id": "services",
+    "title": "Services",
+    "question": "What services do you offer?",
+    "en": "We offer full wedding planning, event design and styling, private celebrations and corporate events.",
+    "ms": "Kami menawarkan perancangan perkahwinan lengkap, reka bentuk dan hiasan majlis, majlis persendirian serta acara korporat."
+  },
+  {
+    "id": "reservation",
+    "title": "Reservation policy",
+    "question": "Does an enquiry reserve our date?",
+    "en": "No. The studio first checks availability. A date is reserved only after both parties sign an agreement and the booking deposit is received.",
+    "ms": "Tidak. Studio perlu menyemak kekosongan dahulu. Tarikh hanya disahkan selepas kedua-dua pihak menandatangani perjanjian dan deposit tempahan diterima."
+  }
+]
