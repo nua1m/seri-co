@@ -77,7 +77,7 @@ On the final sample, 11 of 11 automatic answers matched the expected approved wo
 The main risk is over-escalation. Too many unnecessary transfers recreate the original workload. A good next experiment is to collect anonymised, human-labelled paraphrases with permission and measure incorrect answers, missed transfers and staff workload on a fresh test set.
 
 **AI assistance disclosure**  
-Codex assisted with the implementation, synthetic FAQ, examples, tests and documentation. The built-in image tool generated the fictional photography. Verification included TypeScript compilation, 34 unit tests, 9 browser and HTTP tests, three evaluation sets, a packaged-server smoke test and a rollback drill. The tests cover a lost network response after a successful handoff, concurrent retries, invalid events, server restart and safe display of customer text.
+Codex assisted with the implementation, synthetic FAQ, examples, tests and documentation. The built-in image tool generated the fictional photography. Verification included TypeScript compilation, 35 unit tests, 9 browser and HTTP tests, three evaluation sets, a packaged-server smoke test and a rollback drill. The tests cover a lost network response after a successful handoff, concurrent retries, invalid events, server restart and safe display of customer text.
 
 ## 5. CI and delivery
 
@@ -94,6 +94,10 @@ npm run pipeline
 3. [tools/smoke.mjs](tools/smoke.mjs) requests the page, sends a real HTTP question, follows up with a booking request, replays both, checks silence and simulates AI failure.
 4. Only after success does the pipeline switch the active release file. The temporary server closes. Use `npm run preview:test` to reopen the active test release on port 4194. The two live previews share persistent storage separate from this test release.
 5. Show [the local run](evidence/pipeline.txt). Point to the passing checks, release ID and smoke results. The saved ZIP excludes generated release directories. Run the pipeline twice to create two local releases if you want to rehearse rollback in a fresh copy.
+
+**Production evidence**
+
+[The first automatic deployment](https://github.com/nua1m/seri-co/actions/runs/50986134967) shows the checks, isolated test deployment and live VPS promotion. For the interview, open the latest successful run and compare its commit with the live revision. The [Malay conversation test](evidence/bahasa-live.txt) shows a guest-count correction, one budget recap, a booking-process question and a quote request. The test repeats the quote event to check that the customer sees a single handoff. It uses fictional data and a live model. Wording can vary.
 
 **GitHub status**  
 [The workflow](.github/workflows/lead-workflow.yml) runs checks on pull requests and pushes to main. Pull requests stop after verification. A passing push to main deploys a packaged site into an isolated test environment, smoke-tests the lead workflow and retains the tested directory for 14 days. The production job downloads that exact directory. No build step or project scripts run with the production credentials.

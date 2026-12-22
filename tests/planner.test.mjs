@@ -92,3 +92,17 @@ test('budget-only recall works without generated amounts and a new customer neve
   const first = await converse({ text: 'What was my budget?' }, [], mock('Belum diberitahu.'))
   assert.doesNotMatch(first.reply, /35,000/)
 })
+test('a Malay recap keeps the corrected headcount and states the budget only once', async () => {
+  const r = await converse(
+    { text: 'Ingat tak berapa orang dan bajet tadi?' },
+    [
+      { text: 'Bajet 26k, 350 tetamu', reply: 'Bajet awak RM26,000.' },
+      { text: 'Sebenarnya 280 orang.', context: '280 guests. Budget RM26,000.' },
+    ],
+    mock('280 orang.', (input) => {
+      assert.doesNotMatch(JSON.stringify(input), /26k|26,000/)
+      assert.match(input.history[1].customer, /280/)
+    }),
+  )
+  assert.equal(r.reply, '280 orang. Bajet awak RM26,000.')
+})

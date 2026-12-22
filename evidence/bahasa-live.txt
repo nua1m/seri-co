@@ -1,0 +1,29 @@
+
+Conversation: bahasa
+Customer: Nak kahwin di Bangi bulan Ogos, 350 pax. Saya suka tema gelap tapi mak risau nenek susah nampak makanan.
+reply Saya cadangkan tema gelap pada backdrop dan hiasan, tapi kekalkan laluan dan meja makan terang supaya nenek senang nampak makanan dan bergerak.
+PASS
+Customer: BM je boleh? Nak satu idea yang jimat, tak nak bunga.
+reply Boleh. Cuba fokus pada kain latar gelap, lilin LED dan hiasan meja ringkas tanpa bunga supaya nampak kemas dan jimat, tapi masih ada mood tema gelap.
+PASS
+Customer: Eh silap. Tetamu jadi 280. Dah bayar dewan asing, bajet 26k.
+reply Okey, 280 pax. Sebab dewan dah settle, boleh fokus pada pelamin dan laluan masuk dulu supaya tema gelap masih nampak cantik tapi dewan kekal terang untuk mak dan nenek.
+PASS
+Customer: Ingat tak majlis kita kat mana, bulan apa, berapa orang dan bajet berapa tadi?
+reply Ya, majlis di Bangi bulan Ogos untuk 280 orang. Tema yang disukai gelap, dan dewan sudah dibayar asing. Bajet awak RM26,000.
+PASS
+Customer: Kalau nak tempah nanti, macam mana proses dia?
+reply Kami semak tarikh dulu. Tempahan hanya sah bila kedua-dua pihak dah tandatangan perjanjian dan kami dah terima deposit.
+PASS
+Customer: Boleh bagi quotation?
+quote Saya dah minta perancang kami sediakan sebut harga untuk majlis ini.
+Staff note: Customer budget RM26,000. Majlis kahwin di Bangi pada Ogos, 280 pax. Tema gelap. Mak risau nenek susah nampak makanan. Dewan sudah dibayar asing. Lead wrote “Boleh bagi quotation?”
+PASS
+{
+  turns: 6,
+  replies: 5,
+  transfers: 1,
+  pauses: 0,
+  replays: 1,
+  failures: 0
+}

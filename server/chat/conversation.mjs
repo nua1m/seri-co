@@ -1,6 +1,6 @@
 import { pricingFollowUp } from './pricing.mjs'
 import { readFileSync } from 'node:fs'
-import { customerBudget, plannerCopy, recallBudget } from './planner.mjs'
+import { customerBudget, hideBudgetInRecap, plannerCopy, recallBudget } from './planner.mjs'
 import faq from '../../src/faq.json' with { type: 'json' }
 import { handoff, languageFor } from './route.mjs'
 import { requestReply } from './responses.mjs'
@@ -48,12 +48,15 @@ function redact(text = '') {
     .replace(/\bsk-[\w-]{15,}/g, '[private]')
 }
 function recentInput(text, history) {
+  const recall = Boolean(recallBudget(text, history))
+  // During recall, only the server writes the amount. Keep the rest of each message.
+  const visible = (value) => (recall ? hideBudgetInRecap(redact(value)) : redact(value))
   return JSON.stringify({
     customerBudget: customerBudget(text, history) ? 'provided' : 'unknown',
-    serverAddsBudget: Boolean(recallBudget(text, history)),
-    preferences: redact(history.at(-1)?.context),
-    history: history.slice(-10).map((e) => ({ customer: redact(e.text), seri: redact(e.reply) })),
-    customerMessage: redact(text),
+    serverAddsBudget: recall,
+    preferences: visible(history.at(-1)?.context),
+    history: history.slice(-10).map((e) => ({ customer: visible(e.text), seri: visible(e.reply) })),
+    customerMessage: visible(text),
   })
 }
 

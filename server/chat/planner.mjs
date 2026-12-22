@@ -1,3 +1,19 @@
+const statedBudget =
+  /\b(?:budget|bajet)\b(?:\s+(?:of|is|was|now|to|it|kami|saya|kita|dah|baru|sekitar|around|about|roughly|max|jadi|update|sekarang|naik|turun|ke|dalam|lebih kurang))*\s*[:=]?\s*(?:rm|myr)?\s*(\d{1,3}(?:,\d{3})+|\d{1,7})(\.\d{1,2})?\s*(k|ribu)?\b/gi
+
+export function hideBudgetInRecap(text) {
+  return text
+    .replace(/\bbajet (?:awak|anda)\s+(?=rm\s*\d)/gi, 'bajet ')
+    .replace(statedBudget, (mention, amount, fraction, suffix, index, source) => {
+      if (
+        !customerBudget(mention, []) ||
+        /^\s*(?:guests?|pax|tetamu|orang)\b/i.test(source.slice(index + mention.length))
+      )
+        return mention
+      return /^bajet/i.test(mention) ? 'bajet dah dicatat' : 'budget already recorded'
+    })
+}
+
 // Only recognise explicit customer-stated limits. Never pull amounts from generated replies.
 export function customerBudget(text, history) {
   const messages = [...history.map((e) => e.text), text]
@@ -9,11 +25,7 @@ export function customerBudget(text, history) {
       )
     )
       return
-    const amounts = [
-      ...message.matchAll(
-        /\b(?:budget|bajet)\b(?:\s+(?:of|is|was|now|to|it|kami|saya|kita|dah|baru|sekitar|around|about|roughly|max|jadi|update|sekarang|naik|turun|ke|dalam|lebih kurang))*\s*[:=]?\s*(?:rm|myr)?\s*(\d{1,3}(?:,\d{3})+|\d{1,7})(\.\d{1,2})?\s*(k|ribu)?\b/gi,
-      ),
-    ]
+    const amounts = [...message.matchAll(statedBudget)]
     if (!amounts.length) continue
     const match = amounts.at(-1)
     const suffix = message.slice(match.index + match[0].length)
