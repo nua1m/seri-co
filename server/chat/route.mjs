@@ -1,3 +1,4 @@
+import { policyIntent, unsupportedPolicy, approved } from './policy.mjs'
 import faq from '../../src/faq.json' with { type: 'json' }
 import { customerBudget } from './planner.mjs'
 import { classify, tokenize } from './model.mjs'
@@ -220,6 +221,17 @@ export function decide(event, history, predict = classify) {
       'Sama-sama! Ada lagi yang saya boleh bantu?',
     )
   }
+  if (unsupportedPolicy(text)) return transfer('unknown')
+  const intent = policyIntent(text)
+  if (intent === 'booking') return transfer(intent)
+  if (intent && !simulateFailure)
+    return {
+      kind: 'reply',
+      language,
+      faq: intent,
+      topic: faq.find((item) => item.id === intent).title,
+      reply: approved(intent, language),
+    }
   const reason = direct(normalized)
   if (reason) return transfer(reason)
   const last = history.at(-1)

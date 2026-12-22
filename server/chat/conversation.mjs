@@ -1,3 +1,10 @@
+import {
+  policyIntent,
+  unsupportedPolicy,
+  approved,
+  controlledReply,
+  unverifiedPolicyClaim,
+} from './policy.mjs'
 import { pricingFollowUp } from './pricing.mjs'
 import { readFileSync } from 'node:fs'
 import { customerBudget, hideBudgetInRecap, plannerCopy, recallBudget } from './planner.mjs'
@@ -111,17 +118,6 @@ function safeAnswer(result) {
   )
     return false
   if (
-    result.sources.includes('hours') &&
-    /\b(?:open|close[sd]?|hours|buka|tutup|beroperasi)\b/i.test(reply)
-  ) {
-    for (const match of reply.matchAll(
-      /\b(?:open(?:s)? (?:at|from)|close(?:s)? at|buka (?:pukul|dari)|tutup pukul)\s+(\d{1,2})(?:[:.](\d\d))?\s*(a\.?m|p\.?m|pagi|petang|malam)\b/gi,
-    )) {
-      const time = Number(match[1]) + (/^(p\.?m|petang|malam)$/i.test(match[3]) ? 12 : 0)
-      if (![10, 18].includes(time) || Number(match[2] ?? 0) !== 0) return false
-    }
-  }
-  if (
     /\b(?:we (?:offer|charge|provide|are open|are closed|operate|plan events)|our (?:studio|hours|fees|policy)|kami (?:menawarkan|dibuka|tutup|beroperasi))\b/i.test(
       reply,
     ) &&
@@ -153,6 +149,20 @@ export async function generate(text, history, transport = fetch) {
 export async function converse(event, history, transport = fetch) {
   const { text } = event
   const language = languageFor(text, history)
+  const intent = policyIntent(text)
+  if (unsupportedPolicy(text)) return handoff(history, text, language, 'unknown')
+  if (intent === 'booking') return handoff(history, text, language, 'booking')
+  if (intent && intent !== 'fees') {
+    return {
+      kind: 'reply',
+      language,
+      faq: intent,
+      topic: faq.find((f) => f.id === intent).title,
+      sources: [intent],
+      reply: approved(intent, language),
+      context: history.at(-1)?.context,
+    }
+  }
   const direct = explicitRequest(text)
   if (direct) return handoff(history, text, language, direct)
   if (pricingFollowUp(text, history)) return handoff(history, text, language, 'quote')
@@ -160,8 +170,18 @@ export async function converse(event, history, transport = fetch) {
     if (event.simulateFailure) throw Error('Simulated failure')
     const result = await generate(text, history, transport)
     const metadata = { provider: 'openai', model: process.env.SERI_OPENAI_MODEL || 'gpt-5-mini' }
+    if (intent === 'fees' && ['answer', 'quote'].includes(result.action)) {
+      result.action = 'answer'
+      result.sources = ['fees']
+    }
     if (!['answer', 'clarify'].includes(result.action))
       return { ...handoff(history, text, result.language, result.action), ...metadata }
+    const fixed = controlledReply(result)
+    if (fixed) {
+      result.reply = fixed
+      result.action = 'answer'
+    } else if (unverifiedPolicyClaim(result.reply))
+      return { ...handoff(history, text, result.language, 'unknown'), ...metadata }
     const recall = recallBudget(text, history)
     if (
       (!(recall && result.reply === '') && !safeAnswer(result)) ||
@@ -170,7 +190,10 @@ export async function converse(event, history, transport = fetch) {
       return { ...handoff(history, text, result.language, 'unknown'), ...metadata }
     const budget = customerBudget(text, history)
     const reply = plannerCopy(result.reply, recall, result.language)
-    if (!reply || (!recall && history.at(-1)?.reply?.trim().toLowerCase() === reply.toLowerCase()))
+    if (
+      !reply ||
+      (!fixed && !recall && history.at(-1)?.reply?.trim().toLowerCase() === reply.toLowerCase())
+    )
       return { ...handoff(history, text, result.language, 'unknown'), ...metadata }
     const sources = [...new Set(result.sources)]
     return {
