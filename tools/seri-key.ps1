@@ -1,4 +1,4 @@
-param([switch]$SaveOnly, [switch]$Replace, [switch]$Check, [switch]$Forget)
+param([switch]$SaveOnly, [switch]$Replace, [switch]$Check, [switch]$Forget, [switch]$Evaluate)
 $ErrorActionPreference = 'Stop'
 . "$PSScriptRoot\key-store.ps1"
 Set-Location -LiteralPath (Split-Path -Parent $PSScriptRoot)
@@ -43,6 +43,11 @@ try {
     if ($secret.Length -lt 23) { throw 'Saved key is incomplete.' }
     if ($Check -or $SaveOnly) { Write-Output 'Seri key available for this Windows user.'; exit 0 }
     $env:OPENAI_API_KEY = $secret
+    if ($Evaluate) {
+        if (!$env:SERI_OPENAI_MODEL) { $env:SERI_OPENAI_MODEL = 'gpt-5.4-mini' }
+        & node tools/evaluate-gpt.mjs
+        exit $LASTEXITCODE
+    }
     & node --watch --watch-preserve-output tools/openai.mjs
     exit $LASTEXITCODE
 } finally {

@@ -1,7 +1,54 @@
+import { join } from 'node:path'
+import { pathToFileURL } from 'node:url'
 import assert from 'node:assert/strict'
 import { startTestServer } from '../tests/start-server.mjs'
 
+// Exercise the packaged OpenAI adapter without a real key, network request or persistent data.
+async function modelSmoke(directory) {
+  const { openChannel } = await import(pathToFileURL(join(directory, 'server/chat/channel.mjs')).href)
+  const previous = process.env.OPENAI_API_KEY
+  process.env.OPENAI_API_KEY = 'mock-smoke-only'
+  let calls = 0
+  const db = openChannel(':memory:', async () => {
+    calls++
+    if (calls > 1) throw Error('Synthetic provider outage')
+    const proposal = {
+      action: 'answer',
+      language: 'en',
+      sources: ['hours'],
+      context: '',
+      reply: 'Saturday hours are 10 am to 9 pm.',
+    }
+    return Response.json({
+      status: 'completed',
+      output: [{ type: 'message', content: [{ type: 'output_text', text: JSON.stringify(proposal) }] }],
+    })
+  })
+  const send = (text, thread = crypto.randomUUID()) =>
+    db.deliver({ text, thread, id: crypto.randomUUID(), simulateFailure: false }, 'openai')
+  try {
+    const [, routine] = await send('Are you open on Saturdays?')
+    assert.match(routine.events[0].reply, /10 am to 6 pm/)
+    assert.doesNotMatch(routine.events[0].reply, /9 pm/)
+    const [, policy] = await send('Does an enquiry reserve our date?')
+    assert.equal(policy.events[0].faq, 'reservation')
+    const thread = crypto.randomUUID()
+    const [, failure] = await send('What services do you offer?', thread)
+    assert.equal(failure.events[0].reason, 'failure')
+    const [, follow] = await send('Hi?', thread)
+    assert.equal(follow.events[1].kind, 'paused')
+    assert.equal(calls, 2)
+    console.log(
+      'PASS  Packaged OpenAI route with simulated provider: corrected false hours, answered policy, transferred on outage and stayed paused',
+    )
+  } finally {
+    db.close()
+    if (previous === undefined) delete process.env.OPENAI_API_KEY
+    else process.env.OPENAI_API_KEY = previous
+  }
+}
 export async function smoke(directory) {
+  await modelSmoke(directory)
   const port = 4193
   const root = 'http://127.0.0.1:' + port
   const stop = await startTestServer(port, directory)

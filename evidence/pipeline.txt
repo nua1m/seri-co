@@ -1,4 +1,3 @@
-
 > seri-co-events@1.0.0 pipeline
 > npm run verify && node tools/deploy.mjs
 
@@ -12,10 +11,11 @@
 
 vite v8.4.5 building client environment for production...
 transforming...
-✓ 13 modules transformed.
+✓ 16 modules transformed.
 rendering chunks...
 computing gzip size...
-dist/index.html                                                 18.47 kB │ gzip: 4.96 kB
+dist/sales.html                                                  8.46 kB │ gzip: 2.58 kB
+dist/index.html                                                 18.55 kB │ gzip: 4.98 kB
 dist/assets/cormorant-garamond-latin-400-normal-B-1hWBU7.woff2  22.87 kB
 dist/assets/cormorant-garamond-latin-500-normal-BsRWmXhO.woff2  23.31 kB
 dist/assets/cormorant-garamond-latin-400-italic-Dc_OZ8oc.woff2  23.66 kB
@@ -23,65 +23,71 @@ dist/assets/cormorant-garamond-latin-400-normal-B7YtguxJ.woff   30.98 kB
 dist/assets/cormorant-garamond-latin-500-normal-zIXX3Q-H.woff   31.37 kB
 dist/assets/cormorant-garamond-latin-400-italic-BLh7T8o8.woff   32.88 kB
 dist/assets/dm-sans-latin-wght-normal-Xz1IZZA0.woff2            36.93 kB
-dist/assets/index-DrJF_504.css                                  35.10 kB │ gzip: 9.75 kB
-dist/assets/index-L-nYylyr.js                                   22.91 kB │ gzip: 9.31 kB
+dist/assets/sales-BpI-W-xl.css                                  12.35 kB │ gzip: 4.03 kB
+dist/assets/index-Cuve1fGx.css                                  35.32 kB │ gzip: 9.76 kB
+dist/assets/dom-BxhACryw.js                                      2.06 kB │ gzip: 1.01 kB
+dist/assets/sales-BkssoZxU.js                                    9.38 kB │ gzip: 3.90 kB
+dist/assets/index-DGGRzbUr.js                                   21.94 kB │ gzip: 8.90 kB
 
-✓ built in 462ms
+✓ built in 577ms
 
 > seri-co-events@1.0.0 test
 > node --test tests/*.test.mjs
 
-✔ selects a compatible listed model when the old one is missing (39.5178ms)
-✔ a scoped key can skip listing and recover from a model 404 (5.7677ms)
-✔ quota error stops immediately and provider text is discarded (4.7ms)
-(node:26648) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
-✔ each published question retrieves exactly the published English answer (8.0726ms)
-✔ uncertain answers, timeouts and invalid model output go to sales (1.1692ms)
-✔ replay, conflict, ownership, context and later messages survive a restart (89.6137ms)
-✔ synthetic service failure and invalid requests (1.6572ms)
-(node:15204) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
-✔ even a familiar FAQ receives a generated reply from the approved source (40.5387ms)
-✔ short replies and corrections use only recent customer-visible messages and preferences (4.0091ms)
-✔ budget, exploratory dates and general planning requests can stay with Seri (36.144ms)
-✔ mandatory transfers beat a model that wants to answer (1.0823ms)
-✔ model can ask one clarification and flag an indirect request for a planner (6.0723ms)
-✔ unsafe claims, unknown sources, repeated answers and failed API calls fail closed (16.6498ms)
-✔ live path deduplicates races and stops calling GPT once sales takes over (6.0655ms)
-(node:20892) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
-✔ trims text and accepts an undecided date (2.4726ms)
-✔ rejects invalid dates and accepts a leap day (1.4171ms)
-✔ rejects extra fields, invalid identifiers, event types, counts and missing contact details (0.4912ms)
-✔ a retry returns success and a conflicting reuse leaves the original untouched (2.1291ms)
-✔ a returning couple gets ideas even if a model keeps suggesting the introductory intent (6.5317ms)
-✔ exploring a wedding is different from requesting a date (0.9537ms)
-✔ language model only selects a topic, not the delivered wording (2.394ms)
-✔ local model cannot smuggle generated copy through a classification (28.1689ms)
-✔ customer budget follows corrections across the history window and never uses a bot estimate (23.2689ms)
-✔ recall and sales notes include the verified amount without authorising a studio quote (44.1581ms)
-✔ process and hypothetical questions reach GPT while direct requests still transfer (6.8795ms)
-✔ punctuation is cleaned on delivery in either language (3.1979ms)
-✔ budget-only recall works without generated amounts and a new customer never inherits a budget (4.8874ms)
-✔ a Malay recap keeps the corrected headcount and states the budget only once (2.7885ms)
-✔ the launcher checks the live Seri page without sending conversation data (27.237ms)
-✔ a stale or missing startup record and unrelated services leave the backup available (0.9982ms)
-✔ a theme after "not sure" cannot trigger the stock venue comparison (8.1502ms)
-✔ a tailored pricing follow-up uses the preceding FAQ and stays in the handoff notes (5.0465ms)
-✔ exploration and other FAQ questions after pricing do not force a quote (0.3773ms)
-✔ a direct bilingual quote request or a price for a brief goes straight to sales (23.9378ms)
-(node:20068) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
-✔ public demo enforces the proxy header, per-address window and daily cap (5.6614ms)
-ℹ tests 35
+✔ selects a compatible listed model when the old one is missing (65.1745ms)
+✔ a scoped key can skip listing and recover from a model 404 (22.8756ms)
+✔ quota error stops immediately and provider text is discarded (10.8008ms)
+✔ each published question retrieves exactly the published English answer (12.5222ms)
+✔ uncertain answers, timeouts and invalid model output go to sales (5.2386ms)
+✔ replay, conflict, ownership, context and later messages survive a restart (118.2914ms)
+✔ synthetic service failure and invalid requests (2.5073ms)
+✔ expired transcripts leave only bounded duplicate markers, even after restart (102.6537ms)
+✔ GPT selects the hours source and the server sends the approved hours (66.5784ms)
+✔ short replies and corrections use only recent customer-visible messages and preferences (14.1994ms)
+✔ budget, exploratory dates and general planning requests can stay with Seri (74.8804ms)
+✔ mandatory transfers beat a model that wants to answer (1.7818ms)
+✔ model can ask one clarification and flag an indirect request for a planner (8.9284ms)
+✔ unsafe claims, unknown sources, repeated answers and failed API calls fail closed (24.2154ms)
+✔ live path deduplicates races and stops calling GPT once sales takes over (10.1251ms)
+✔ a planner taking over during inference wins even if the model completes successfully (32.545ms)
+✔ staff operations require a real conversation, ownership, valid content and consistent replay IDs (9.833ms)
+✔ trims text and accepts an undecided date (8.6124ms)
+✔ rejects invalid dates and accepts a leap day (1.5479ms)
+✔ rejects extra fields, invalid identifiers, event types, counts and missing contact details (0.5415ms)
+✔ a retry returns success and a conflicting reuse leaves the original untouched (2.1588ms)
+✔ a returning couple gets ideas even if a model keeps suggesting the introductory intent (17.6501ms)
+✔ exploring a wedding is different from requesting a date (1.6662ms)
+✔ language model only selects a topic, not the delivered wording (4.7652ms)
+✔ local model cannot smuggle generated copy through a classification (38.4404ms)
+✔ customer budget follows corrections across the history window and never uses a bot estimate (36.2731ms)
+✔ recall and sales notes include the verified amount without authorising a studio quote (70.3671ms)
+✔ process and hypothetical questions reach GPT while direct requests still transfer (7.277ms)
+✔ punctuation is cleaned on delivery in either language (3.7635ms)
+✔ budget-only recall works without generated amounts and a new customer never inherits a budget (7.2675ms)
+✔ a Malay recap keeps the corrected headcount and states the budget only once (3.5114ms)
+✔ the launcher checks the live Seri page without sending conversation data (43.8657ms)
+✔ a stale or missing startup record and unrelated services leave the backup available (1.2097ms)
+✔ a theme after "not sure" cannot trigger the stock venue comparison (15.0492ms)
+✔ a tailored pricing follow-up uses the preceding FAQ and stays in the handoff notes (14.8732ms)
+✔ exploration and other FAQ questions after pricing do not force a quote (0.6099ms)
+✔ a direct bilingual quote request or a price for a brief goes straight to sales (27.5721ms)
+✔ public demo enforces the proxy header, per-address window and daily cap (8.4309ms)
+✔ all seven exact questions work through the OpenAI routing path (70.5451ms)
+✔ policy, process, negation and mixed booking requests stay distinct (1.6665ms)
+✔ invented business claims cannot reach a lead with or without a valid citation (15.9219ms)
+✔ handoff note uses current customer facts even when the correction is in the transfer request (16.3176ms)
+✔ Malay corrections, hypothetical plans and unavailable model preserve a useful brief (2.2411ms)
+✔ a planner keeps current facts after manual takeover, corrections and retries (3.3544ms)
+✔ follow-up about Sunday uses the approved closed sentence only (4.7835ms)
+✔ an urgent tentative date is planning context and checking that date is a booking (6.8051ms)
+ℹ tests 46
 ℹ suites 0
-ℹ pass 35
+ℹ pass 46
 ℹ fail 0
 ℹ cancelled 0
 ℹ skipped 0
 ℹ todo 0
-ℹ duration_ms 322.7859
+ℹ duration_ms 538.5241
 
 > seri-co-events@1.0.0 evaluate
 > node tools/evaluate.mjs
@@ -101,40 +107,37 @@ Review {"text":"Are you open till late?","expected":"hours","actual":"unknown","
 Review {"text":"What would it cost to hire you?","expected":"fees","actual":"unknown","match":{"id":"fees","score":0.479,"margin":0.479,"known":false,"contextual":false}}
 Review {"text":"Can I use outside vendors for my wedding?","expected":"vendors","actual":"unknown","match":{"id":"vendors","score":0.59,"margin":0.307,"known":false,"contextual":false}}
 Review {"text":"Do you plan private celebrations?","expected":"services","actual":"unknown","match":{"id":"services","score":0.757,"margin":0.491,"known":true,"contextual":false}}
-Review {"text":"If I send an enquiry is the date reserved?","expected":"reservation","actual":"unknown","match":{"id":"reservation","score":0.569,"margin":0.569,"known":false,"contextual":false}}
-Correct topic or handoff reason 25 / 30
-Approved correct replies / replies sent 11 / 11
-Answerable questions resolved 11 / 16
+Correct topic or handoff reason 26 / 30
+Approved correct replies / replies sent 12 / 12
+Answerable questions resolved 12 / 16
 Incorrect automatic replies 0
 
 > seri-co-events@1.0.0 test:ui
 > playwright test
 
-(node:23744) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
 
-Running 9 tests using 1 worker
+Running 11 tests using 1 worker
 
-(node:25244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
-(Use `node --trace-warnings ...` to show where the warning was created)
-  ok 1 tests\chat.spec.mjs:2:1 › lost response after a committed handoff is recovered when the chat reopens (930ms)
-  ok 2 tests\chat.spec.mjs:23:1 › customer chat, ownership after refresh and new conversation (727ms)
-  ok 3 tests\chat.spec.mjs:45:1 › mobile Malay chat and safe transcript text (552ms)
-  ok 4 tests\chat.spec.mjs:58:1 › duplicate HTTP requests racing create one recorded outcome (26ms)
-  ok 5 tests\site.spec.mjs:3:1 › custom choices, keyboard controls and jumping between years (961ms)
-  ok 6 tests\site.spec.mjs:35:1 › carousel wraps around with buttons and arrow keys (501ms)
-  ok 7 tests\site.spec.mjs:66:1 › filter, plan a similar event, preview, edit, save and reset (963ms)
-  ok 8 tests\site.spec.mjs:88:1 › mobile menu, client validation and network retry (814ms)
-  ok 9 tests\site.spec.mjs:121:1 › server protects local data, validates inputs and deduplicates requests (39ms)
+  ok  1 tests\chat.spec.mjs:2:1 › lost response after a committed handoff is recovered when the chat reopens (1.2s)
+  ok  2 tests\chat.spec.mjs:23:1 › customer chat, ownership after refresh and new conversation (891ms)
+  ok  3 tests\chat.spec.mjs:45:1 › mobile Malay chat and safe transcript text (675ms)
+  ok  4 tests\chat.spec.mjs:58:1 › duplicate HTTP requests racing create one recorded outcome (35ms)
+  ok  5 tests\sales.spec.mjs:15:1 › private studio, automatic transfer and live two-way planner messages survive a lost response (7.2s)
+  ok  6 tests\sales.spec.mjs:101:1 › phone inbox can take over an AI conversation before automatic transfer (5.6s)
+  ok  7 tests\site.spec.mjs:3:1 › custom choices, keyboard controls and jumping between years (1.2s)
+  ok  8 tests\site.spec.mjs:35:1 › carousel wraps around with buttons and arrow keys (616ms)
+  ok  9 tests\site.spec.mjs:66:1 › filter, plan a similar event, preview, edit, save and reset (998ms)
+  ok 10 tests\site.spec.mjs:88:1 › mobile menu, client validation and network retry (962ms)
+  ok 11 tests\site.spec.mjs:121:1 › server protects local data, validates inputs and deduplicates requests (45ms)
 
-  9 passed (7.2s)
-Deploying to isolated test environment local-1797919426884
-(node:24572) ExperimentalWarning: SQLite is an experimental feature and might change at any time
-(Use `node --trace-warnings ...` to show where the warning was created)
+  11 passed (21.4s)
+Deploying to isolated test environment local-1797922939583
+PASS  Packaged OpenAI route with simulated provider: corrected false hours, answered policy, transferred on outage and stayed paused
 PASS  Web page and compiled browser app served from packaged release
+PASS  Sales studio served and anonymous inbox access denied
 PASS  Routine answer — Our Kuala Lumpur studio is open Monday to Saturday, 10 am to 6 pm (Malaysia time). We’re closed on Sundays.
 PASS  Handoff — Discussed Studio hours. Lead wrote “Great, can you book me for this Saturday?” Confirm the event date and venue. Check availability before offering a slot.
 PASS  Replayed both event IDs — still 2 messages, 2 outgoing including acknowledgement, 1 handoff
 PASS  Sales owns the chat — third message recorded without a bot reply
 PASS  Simulated AI failure — AI unavailable
-PASS  Active test release local-1797919426884 — smoke server stopped. Run npm run preview:test to reopen it.
+PASS  Active test release local-1797922939583 — smoke server stopped. Run npm run preview:test to reopen it.
